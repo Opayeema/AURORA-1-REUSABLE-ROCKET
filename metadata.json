@@ -1,0 +1,6 @@
+{
+  "name": "AURORA-1 Reusable Launch System",
+  "description": "Interactive 3D CAD datasheet of the AURORA-1 fully reusable two-stage launch vehicle and launch complex.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
