@@ -1829,9 +1829,421 @@
       width: 224px;
       flex-shrink: 0;
     }
+
+    /* =========================================================================
+       STAGE 2B: R-3 METHALOX ENGINE DETAIL VIEW (SIDE PANEL + PORTRAIT SHEET)
+       ========================================================================= */
+    body[data-engine-detail="true"] #left-rail,
+    body[data-engine-detail="true"] #right-rail,
+    body[data-engine-detail="true"] #portrait-telemetry-strip,
+    body[data-engine-detail="true"] #portrait-sheet,
+    body[data-engine-detail="true"] #timeline-scrubber,
+    body[data-engine-detail="true"] #callout-layer,
+    body[data-engine-detail="true"] #altitude-scale {
+      display: none !important;
+    }
+
+    #engine-back-bar {
+      display: none;
+      position: absolute;
+      top: max(62px, calc(var(--sat) + 54px));
+      left: max(12px, var(--sal));
+      z-index: 26;
+      pointer-events: auto;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    body[data-engine-detail="true"] #engine-back-bar {
+      display: flex;
+    }
+
+    .eng-title-chip {
+      background: var(--hud-bg);
+      border: 1px solid var(--hud-border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      min-height: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: var(--hud-text);
+    }
+
+    .eng-title-main {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+    }
+
+    .eng-title-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--hud-cyan-bright);
+      letter-spacing: 0.05em;
+    }
+
+    #engine-detail-panel {
+      display: none;
+      position: fixed;
+      z-index: 33;
+      background: #0F141C;
+      border: 1px solid var(--hud-border-strong);
+      color: var(--hud-text);
+      pointer-events: auto;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 12px 34px rgba(10, 14, 22, 0.34);
+    }
+
+    body[data-engine-detail="true"] #engine-detail-panel {
+      display: flex;
+    }
+
+    /* Landscape / Desktop Side Panel */
+    body[data-layout="landscape"] #engine-detail-panel {
+      top: max(62px, calc(var(--sat) + 54px));
+      right: max(12px, var(--sar));
+      bottom: max(68px, calc(var(--sab) + 64px));
+      width: min(410px, 44vw);
+      border-radius: 10px;
+    }
+
+    /* Portrait Bottom Sheet */
+    body[data-layout="portrait"] #engine-detail-panel {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: min(42dvh, 365px);
+      border-radius: 14px 14px 0 0;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      padding-bottom: var(--sab);
+    }
+
+    body[data-engine-detail="true"] #action-dock [data-stage-action],
+    body[data-engine-detail="true"] #action-dock #btn-replay,
+    body[data-engine-detail="true"] #action-dock #btn-payload,
+    body[data-engine-detail="true"] #action-dock .dock-divider {
+      display: none;
+    }
+
+    body[data-engine-detail="true"][data-layout="portrait"] #center-bottom-dock {
+      bottom: calc(min(42dvh, 365px) + 6px);
+      align-items: center;
+    }
+
+    body[data-engine-detail="true"][data-layout="portrait"] #engine-back-bar {
+      top: max(54px, calc(var(--sat) + 48px));
+      gap: 6px;
+    }
+
+    body[data-engine-detail="true"][data-layout="portrait"] #btn-engine-back {
+      min-height: 38px;
+      padding: 0 10px;
+      font-size: 11px;
+    }
+
+    body[data-engine-detail="true"][data-layout="portrait"] .eng-title-chip {
+      min-height: 38px;
+      padding: 4px 9px;
+    }
+
+    body[data-engine-detail="true"][data-layout="portrait"] .eng-title-main {
+      font-size: 11.5px;
+    }
+
+    body[data-engine-detail="true"][data-layout="portrait"] .eng-title-sub {
+      font-size: 9px;
+    }
+
+    @media (orientation: landscape) and (max-height: 480px) {
+      body[data-layout="landscape"] #engine-detail-panel {
+        top: max(54px, calc(var(--sat) + 50px));
+        bottom: max(58px, calc(var(--sab) + 54px));
+        width: min(350px, 44vw);
+      }
+      body[data-engine-detail="true"] #center-bottom-dock {
+        left: 12px;
+        right: calc(min(350px, 44vw) + 22px);
+      }
+    }
+
+    body[data-engine-detail="true"][data-layout="landscape"] #center-bottom-dock {
+      left: max(12px, var(--sal));
+      right: calc(min(410px, 44vw) + 24px);
+    }
+
+    .eng-panel-head {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--hud-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .eng-panel-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--hud-border);
+      flex-shrink: 0;
+      background: rgba(15, 20, 28, 0.96);
+    }
+
+    .eng-tab-btn {
+      appearance: none;
+      min-height: 38px;
+      border: 1px solid var(--hud-border);
+      border-radius: 6px;
+      background: var(--hud-card);
+      color: var(--hud-muted);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .eng-tab-btn.is-active {
+      background: var(--hud-cyan);
+      border-color: var(--hud-cyan-bright);
+      color: #FFFFFF;
+    }
+
+    .eng-panel-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px 16px;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .eng-pane {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .eng-pane.is-active {
+      display: flex;
+    }
+
+    .eng-seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .eng-seg-btn {
+      appearance: none;
+      min-height: 44px;
+      border: 1px solid var(--hud-border);
+      border-radius: 7px;
+      background: var(--hud-card);
+      color: var(--hud-text);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .eng-seg-btn.is-active {
+      background: var(--hud-cyan);
+      border-color: var(--hud-cyan-bright);
+      color: #FFFFFF;
+    }
+
+    .eng-seg-btn.is-orange.is-active {
+      background: var(--hud-orange);
+      border-color: var(--hud-orange-bright);
+    }
+
+    .eng-toggle-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .eng-card {
+      background: var(--hud-card);
+      border: 1px solid var(--hud-border);
+      border-radius: 8px;
+      padding: 10px 11px;
+    }
+
+    .eng-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .eng-card-title {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #FFFFFF;
+    }
+
+    .eng-pub-badge {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--hud-cyan-bright);
+      white-space: nowrap;
+    }
+
+    .eng-part-id {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--hud-orange-bright);
+      margin-bottom: 4px;
+    }
+
+    .eng-part-fn {
+      font-size: 11.5px;
+      line-height: 1.42;
+      color: var(--hud-text);
+      margin: 0 0 6px;
+    }
+
+    .eng-part-path {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.38;
+      color: var(--hud-cyan-bright);
+      padding-top: 6px;
+      border-top: 1px solid var(--hud-border);
+    }
+
+    .eng-part-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .eng-chip {
+      appearance: none;
+      border: 1px solid var(--hud-border);
+      background: rgba(15, 20, 28, 0.85);
+      color: var(--hud-muted);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      padding: 4px 7px;
+      min-height: 28px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .eng-chip.is-active {
+      border-color: var(--hud-orange-bright);
+      background: rgba(232, 89, 12, 0.25);
+      color: #FFFFFF;
+    }
+
+    .eng-gen-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+      margin-top: 4px;
+    }
+
+    .eng-gen-table th,
+    .eng-gen-table td {
+      padding: 5px 4px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      text-align: right;
+    }
+
+    .eng-gen-table th:first-child,
+    .eng-gen-table td:first-child {
+      text-align: left;
+      color: var(--hud-muted);
+    }
+
+    .eng-gen-table th {
+      color: var(--hud-muted);
+      font-weight: 600;
+    }
+
+    .eng-gen-table .is-col-active {
+      color: #FFFFFF;
+      font-weight: 700;
+      background: rgba(2, 132, 199, 0.16);
+    }
+
+    .eng-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .eng-spec-item {
+      background: rgba(15, 20, 28, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 5px;
+      padding: 5px 7px;
+    }
+
+    .eng-spec-k {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--hud-muted);
+    }
+
+    .eng-spec-v {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-top: 1px;
+    }
+
+    .eng-cycle-note {
+      font-size: 11px;
+      line-height: 1.44;
+      color: var(--hud-text);
+      margin: 6px 0 0;
+    }
+
+    @keyframes r3FlowDash {
+      to { stroke-dashoffset: -24; }
+    }
+
+    #r3-cycle-svg .flow-stream {
+      stroke-dasharray: 5 4;
+      opacity: 0.35;
+      transition: opacity 0.2s ease;
+    }
+
+    #r3-cycle-svg.is-live .flow-stream,
+    #r3-cycle-svg.is-flow-active .flow-stream {
+      opacity: 1;
+      animation: r3FlowDash 0.8s linear infinite;
+    }
   </style>
 </head>
-<body data-stage="5" data-state="loading" data-layout="landscape" data-sheet-tab="telemetry" data-sheet-open="false" data-preset="Persp" data-wireframe="false" data-explode="false" data-payload-open="false" data-quality="high" data-parts-open="false" data-mission-phase="idle" data-mission-playing="false" data-audio-muted="false">
+<body data-stage="5" data-state="loading" data-layout="landscape" data-sheet-tab="telemetry" data-sheet-open="false" data-preset="Persp" data-wireframe="false" data-explode="false" data-payload-open="false" data-quality="high" data-parts-open="false" data-mission-phase="idle" data-mission-playing="false" data-audio-muted="false" data-engine-detail="false" data-engine-variant="SL_GIMBAL" data-engine-gen="R3">
   <div id="app-shell">
     <!-- SVG Drafting Paper Reticles & Datum Crosshairs -->
     <svg id="drafting-overlay" width="100%" height="100%" aria-hidden="true">
@@ -1961,7 +2373,7 @@
           </button>
           <button id="btn-parts" class="cad-btn" type="button" aria-expanded="false" aria-controls="parts-panel">
             <span>PARTS</span>
-            <span id="parts-btn-badge" class="parts-badge">0/31</span>
+            <span id="parts-btn-badge" class="parts-badge">0/47</span>
           </button>
         </div>
       </header>
@@ -2167,6 +2579,7 @@
           <button id="btn-payload" class="pill-btn" type="button" aria-pressed="false">Open Payload Bay</button>
           <button id="btn-wireframe" class="pill-btn" type="button" aria-pressed="false">Wireframe</button>
           <button id="btn-explode" class="pill-btn" type="button" aria-pressed="false">Explode</button>
+          <button id="btn-engine-detail" class="pill-btn" type="button" aria-pressed="false">ENGINE</button>
         </nav>
 
         <div id="timeline-scrubber" aria-label="Mission Timeline Scrubber">
@@ -2224,6 +2637,241 @@
           </div>
         </div>
       </section>
+
+      <!-- Stage 2B Engine Detail Top-Left Back & Title Bar -->
+      <div id="engine-back-bar">
+        <button id="btn-engine-back" class="cad-btn" type="button">← Stack View</button>
+        <div class="eng-title-chip">
+          <div class="eng-title-main">R-3 METHALOX ENGINE</div>
+          <div id="eng-hero-source-label" class="eng-title-sub">HERO ASSEMBLY · PUBLISHED SPEC</div>
+        </div>
+      </div>
+
+      <!-- Stage 2B Engine Detail Panel (Side Panel in Landscape, Bottom Sheet in Portrait) -->
+      <aside id="engine-detail-panel" aria-label="R-3 Methalox Engine Detail Inspector">
+        <div class="eng-panel-head">
+          <div>
+            <div class="eng-card-title">R-3 ENGINE DETAIL</div>
+            <div style="font-family:var(--font-mono);font-size:9.5px;color:var(--hud-muted);">FULL-FLOW STAGED COMBUSTION · TAP ANY PART</div>
+          </div>
+          <span class="eng-pub-badge">PUBLISHED SPEC</span>
+        </div>
+
+        <div class="eng-panel-tabs" role="tablist">
+          <button class="eng-tab-btn is-active" type="button" role="tab" data-eng-tab="inspect" aria-selected="true">INSPECT</button>
+          <button class="eng-tab-btn" type="button" role="tab" data-eng-tab="cycle" aria-selected="false">CYCLE SVG</button>
+          <button class="eng-tab-btn" type="button" role="tab" data-eng-tab="specs" aria-selected="false">SPEC SHEET</button>
+        </div>
+
+        <div class="eng-panel-scroll">
+          <!-- TAB 1: VARIANT / FLOW / GEN / PART INFO CARD -->
+          <div id="eng-pane-inspect" class="eng-pane is-active" role="tabpanel">
+            <div class="eng-seg-group" aria-label="Engine Variant Switcher">
+              <button class="eng-seg-btn is-active" type="button" data-eng-variant="SL_GIMBAL">SL</button>
+              <button class="eng-seg-btn" type="button" data-eng-variant="SL_FIXED">SL-fixed</button>
+              <button class="eng-seg-btn" type="button" data-eng-variant="VAC">VAC</button>
+            </div>
+
+            <div class="eng-toggle-row">
+              <button id="btn-eng-flow" class="eng-seg-btn" type="button" aria-pressed="false">Flow Animation</button>
+              <button id="btn-eng-fire" class="eng-seg-btn is-orange" type="button" aria-pressed="false">Test Fire</button>
+            </div>
+
+            <div class="eng-card">
+              <div class="eng-card-head">
+                <span id="eng-part-name" class="eng-card-title">Tap Any Engine Part</span>
+                <span id="eng-part-badge" class="eng-pub-badge">R3</span>
+              </div>
+              <div id="eng-part-id" class="eng-part-id">HERO_R3_CHAMBER</div>
+              <p id="eng-part-desc" class="eng-part-fn">Main combustion chamber with throat and axial regenerative cooling channels.<br />Sustains 350 bar chamber pressure before supersonic expansion.</p>
+              <div id="eng-part-path" class="eng-part-path">Path: Regen CH4 jacket → Main injector → Throat → Nozzle exhaust</div>
+              <div id="eng-part-chips" class="eng-part-chips" aria-label="Engine Sub-parts"></div>
+            </div>
+
+            <div class="eng-card">
+              <div class="eng-card-head">
+                <span class="eng-card-title">GENERATION EVOLUTION</span>
+                <span class="eng-pub-badge">PUBLISHED SPEC</span>
+              </div>
+              <div class="eng-seg-group" aria-label="Engine Generation Toggle">
+                <button class="eng-seg-btn" type="button" data-eng-gen="R1">R1</button>
+                <button class="eng-seg-btn" type="button" data-eng-gen="R2">R2</button>
+                <button class="eng-seg-btn is-active" type="button" data-eng-gen="R3">R3</button>
+              </div>
+              <table class="eng-gen-table" aria-label="R1 R2 R3 Comparison Specs">
+                <thead>
+                  <tr>
+                    <th>METRIC</th>
+                    <th data-gen-col="R1">R1</th>
+                    <th data-gen-col="R2">R2</th>
+                    <th data-gen-col="R3" class="is-col-active">R3</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>SL Thrust</td>
+                    <td data-gen-col="R1">185 tf</td>
+                    <td data-gen-col="R2">230 tf</td>
+                    <td data-gen-col="R3" class="is-col-active">280 tf</td>
+                  </tr>
+                  <tr>
+                    <td>Chamber P</td>
+                    <td data-gen-col="R1">270 bar</td>
+                    <td data-gen-col="R2">300 bar</td>
+                    <td data-gen-col="R3" class="is-col-active">350 bar</td>
+                  </tr>
+                  <tr>
+                    <td>Dry Mass</td>
+                    <td data-gen-col="R1">2,080 kg</td>
+                    <td data-gen-col="R2">1,630 kg</td>
+                    <td data-gen-col="R3" class="is-col-active">1,525 kg</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div id="eng-gen-note" style="font-family:var(--font-mono);font-size:10px;color:var(--hud-muted);margin-top:6px;">
+                R3: Integrated secondary flow ducts, zero external pipe web, no heat-shield shroud.
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: FULL-FLOW STAGED COMBUSTION CYCLE SCHEMATIC -->
+          <div id="eng-pane-cycle" class="eng-pane" role="tabpanel">
+            <div class="eng-card">
+              <div class="eng-card-head">
+                <span class="eng-card-title">FULL-FLOW STAGED COMBUSTION</span>
+                <span id="eng-cycle-live-tag" class="eng-pub-badge">IDLE</span>
+              </div>
+              <svg id="r3-cycle-svg" width="100%" viewBox="0 0 340 248" role="img" aria-label="Full-Flow Staged Combustion Cycle Schematic">
+                <defs>
+                  <marker id="arr-ch4" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 Z" fill="#38BDF8" />
+                  </marker>
+                  <marker id="arr-lox" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 Z" fill="#3B82F6" />
+                  </marker>
+                  <marker id="arr-hot" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 Z" fill="#F97316" />
+                  </marker>
+                </defs>
+
+                <!-- Tanks -->
+                <rect x="8" y="14" width="68" height="28" rx="4" fill="#0B1524" stroke="#38BDF8" stroke-width="1.2" />
+                <text x="42" y="26" text-anchor="middle" fill="#38BDF8" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600">CH4 TANK</text>
+                <text x="42" y="36" text-anchor="middle" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="7.5">Subcooled</text>
+
+                <rect x="264" y="14" width="68" height="28" rx="4" fill="#0B1524" stroke="#3B82F6" stroke-width="1.2" />
+                <text x="298" y="26" text-anchor="middle" fill="#60A5FA" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600">LOX TANK</text>
+                <text x="298" y="36" text-anchor="middle" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="7.5">Subcooled</text>
+
+                <!-- Turbopumps -->
+                <rect x="8" y="60" width="76" height="32" rx="4" fill="#1E293B" stroke="#4B5563" stroke-width="1.4" />
+                <text x="46" y="74" text-anchor="middle" fill="#F1F5F9" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600">TP_F PUMP</text>
+                <text x="46" y="85" text-anchor="middle" fill="#38BDF8" font-family="IBM Plex Mono, monospace" font-size="7.5">+ Turbine Shaft 1</text>
+
+                <rect x="256" y="60" width="76" height="32" rx="4" fill="#1E293B" stroke="#4B5563" stroke-width="1.4" />
+                <text x="294" y="74" text-anchor="middle" fill="#F1F5F9" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600">TP_O PUMP</text>
+                <text x="294" y="85" text-anchor="middle" fill="#60A5FA" font-family="IBM Plex Mono, monospace" font-size="7.5">+ Turbine Shaft 2</text>
+
+                <!-- Preburners -->
+                <rect x="16" y="108" width="96" height="32" rx="4" fill="#172536" stroke="#38BDF8" stroke-width="1.3" />
+                <text x="64" y="121" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="700">FUEL-RICH PB_F</text>
+                <text x="64" y="132" text-anchor="middle" fill="#38BDF8" font-family="IBM Plex Mono, monospace" font-size="7.5">Excess CH4 Gas</text>
+
+                <rect x="228" y="108" width="96" height="32" rx="4" fill="#172536" stroke="#3B82F6" stroke-width="1.3" />
+                <text x="276" y="121" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="700">OXYGEN-RICH PB_O</text>
+                <text x="276" y="132" text-anchor="middle" fill="#60A5FA" font-family="IBM Plex Mono, monospace" font-size="7.5">Excess O2 Gas</text>
+
+                <!-- Main Injector -->
+                <rect x="116" y="148" width="108" height="26" rx="4" fill="#3B2514" stroke="#B87333" stroke-width="1.4" />
+                <text x="170" y="160" text-anchor="middle" fill="#FDBA74" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="700">MAIN INJECTOR</text>
+                <text x="170" y="170" text-anchor="middle" fill="#E2E8F0" font-family="IBM Plex Mono, monospace" font-size="7.2">Gas-Gas Mixing</text>
+
+                <!-- Chamber & Nozzle -->
+                <rect x="122" y="186" width="96" height="24" rx="4" fill="#232B36" stroke="#C9CED6" stroke-width="1.3" />
+                <text x="170" y="201" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="700">CHAMBER · 350 bar</text>
+
+                <polygon points="140,214 200,214 218,242 122,242" fill="#1C2026" stroke="#F97316" stroke-width="1.3" />
+                <text x="170" y="232" text-anchor="middle" fill="#FDBA74" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="700">NOZZLE EXHAUST</text>
+
+                <!-- Animated Flow Streams -->
+                <path class="flow-stream" d="M42,42 L42,58" stroke="#38BDF8" stroke-width="2" fill="none" marker-end="url(#arr-ch4)" />
+                <path class="flow-stream" d="M298,42 L298,58" stroke="#1D4ED8" stroke-width="2" fill="none" marker-end="url(#arr-lox)" />
+
+                <path class="flow-stream" d="M46,92 L46,106" stroke="#38BDF8" stroke-width="2" fill="none" marker-end="url(#arr-ch4)" />
+                <path class="flow-stream" d="M294,92 L294,106" stroke="#1D4ED8" stroke-width="2" fill="none" marker-end="url(#arr-lox)" />
+
+                <!-- Cross feeds + Regen cooling path -->
+                <path class="flow-stream" d="M84,76 L140,76 L140,224 L118,224 L118,162" stroke="#38BDF8" stroke-width="1.6" fill="none" marker-end="url(#arr-ch4)" />
+                <text x="96" y="71" fill="#38BDF8" font-family="IBM Plex Mono, monospace" font-size="7">REGEN COOLING</text>
+
+                <!-- Preburner hot gas -> Turbines -> Main Injector -->
+                <path class="flow-stream" d="M112,124 L142,124 L142,146" stroke="#F97316" stroke-width="2" fill="none" marker-end="url(#arr-hot)" />
+                <path class="flow-stream" d="M228,124 L198,124 L198,146" stroke="#F97316" stroke-width="2" fill="none" marker-end="url(#arr-hot)" />
+                <path class="flow-stream" d="M170,174 L170,185" stroke="#F97316" stroke-width="2.4" fill="none" marker-end="url(#arr-hot)" />
+                <path class="flow-stream" d="M170,210 L170,216" stroke="#FDBA74" stroke-width="2.6" fill="none" />
+              </svg>
+              <p class="eng-cycle-note">
+                100% of both propellants flow through dedicated fuel-rich and oxygen-rich preburners.<br />
+                High mass flow keeps turbine gas temperatures markedly cooler than single-preburner cycles.<br />
+                Two separate turbopump shafts eliminate hot-gas-to-LOX inter-propellant seal failure risks.<br />
+                Gas-gas injection at the main dome ensures rapid, uniform combustion and wide deep throttling.
+              </p>
+            </div>
+          </div>
+
+          <!-- TAB 3: PUBLISHED SPEC SHEET -->
+          <div id="eng-pane-specs" class="eng-pane" role="tabpanel">
+            <div class="eng-card">
+              <div class="eng-card-head">
+                <span class="eng-card-title">R-3 METHALOX ENGINE</span>
+                <span class="eng-pub-badge">PUBLISHED SPEC</span>
+              </div>
+              <div class="eng-spec-grid">
+                <div class="eng-spec-item">
+                  <div class="eng-spec-k">PROPELLANTS</div>
+                  <div class="eng-spec-v">Subcooled LCH4 / LOX</div>
+                </div>
+                <div class="eng-spec-item">
+                  <div class="eng-spec-k">MIXTURE RATIO (O/F)</div>
+                  <div class="eng-spec-v">~3.6</div>
+                </div>
+                <div class="eng-spec-item">
+                  <div class="eng-spec-k">ENGINE CYCLE</div>
+                  <div class="eng-spec-v">Full-Flow Staged (2 TP)</div>
+                </div>
+                <div class="eng-spec-item">
+                  <div class="eng-spec-k">THROTTLE RANGE</div>
+                  <div class="eng-spec-v">40% – 100%</div>
+                </div>
+                <div class="eng-spec-item">
+                  <div class="eng-spec-k">THRUST (SEA LEVEL)</div>
+                  <div class="eng-spec-v">~280 tf</div>
+                </div>
+                <div class="eng-spec-item">
+                  <div class="eng-spec-k">THRUST (VACUUM)</div>
+                  <div class="eng-spec-v">~306 tf</div>
+                </div>
+                <div class="eng-spec-item">
+                  <div class="eng-spec-k">SPECIFIC IMPULSE</div>
+                  <div class="eng-spec-v">~350 s (SL) / ~380 s (VAC)</div>
+                </div>
+                <div class="eng-spec-item">
+                  <div class="eng-spec-k">CHAMBER PRESSURE</div>
+                  <div class="eng-spec-v">350 bar</div>
+                </div>
+                <div class="eng-spec-item">
+                  <div class="eng-spec-k">AREA RATIO (NOZZLE)</div>
+                  <div class="eng-spec-v">~34 (SL) / ~80 (VAC)</div>
+                </div>
+                <div class="eng-spec-item">
+                  <div class="eng-spec-k">DRY MASS (R-3 SL)</div>
+                  <div class="eng-spec-v">~1,525 kg</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
     </div>
 
     <div id="stage-toast" role="status" aria-live="polite"></div>
@@ -2293,6 +2941,30 @@
           { code: 'CHOP', expected: 2, match: /^SUB03_CHOP_\d+$/, focusY: 105, focusX: -6, focusDist: 46, desc: '2 catch arms (chopsticks) with rails, pads & actuators' },
           { code: 'QDARM', expected: 1, match: /^SUB03_QDARM_\d+$/, focusY: 118, focusX: -10, focusDist: 36, desc: 'Quick-disconnect arm with upper-stage umbilical' },
           { code: 'FARM', expected: 1, match: /^SUB03_FARM_\d+$/, focusY: 10, focusX: -28, focusDist: 72, desc: 'LOX/CH4/LN2 tank farm, subcoolers, deluge tank, bunker, poles' },
+        ]
+      },
+      {
+        subId: 'R3_ENGINE',
+        title: 'R-3 METHALOX ENGINE (39 UNITS)',
+        dims: '~3.1 m × ~1.3 m (SL) · Published Spec',
+        built: true,
+        items: [
+          { code: 'CHAMBER', expected: 39, match: /_R3_[A-Z]+_CHAMBER$/, focusY: STACK_BASE_Y + 1.8, desc: '39 main combustion chambers with throat & cooling-channel ribs' },
+          { code: 'NOZZLE', expected: 39, match: /_R3_[A-Z]+_NOZZLE$/, focusY: STACK_BASE_Y + 0.9, desc: '39 regeneratively cooled engine bells (36 SL + 3 VAC upper)' },
+          { code: 'VAC_SKIRT', expected: 3, match: /_R3_[A-Z]+_VAC_SKIRT$/, focusY: STACK_BASE_Y + 72.8, desc: '3 radiatively cooled VAC extension skirts (area ratio ~80)' },
+          { code: 'INJECTOR', expected: 39, match: /_R3_[A-Z]+_INJECTOR$/, focusY: STACK_BASE_Y + 2.2, desc: '39 copper-bronze main injector heads / manifold domes' },
+          { code: 'PB_F', expected: 39, match: /_R3_[A-Z]+_PB_F$/, focusY: STACK_BASE_Y + 2.5, desc: '39 fuel-rich preburners feeding injector' },
+          { code: 'PB_O', expected: 39, match: /_R3_[A-Z]+_PB_O$/, focusY: STACK_BASE_Y + 2.5, desc: '39 oxygen-rich preburners feeding injector' },
+          { code: 'IGN', expected: 78, match: /_R3_[A-Z]+_IGN$/, focusY: STACK_BASE_Y + 2.6, desc: '78 torch igniters (2 per engine — 1 per preburner)' },
+          { code: 'TP_F', expected: 39, match: /_R3_[A-Z]+_TP_F$/, focusY: STACK_BASE_Y + 2.5, desc: '39 methane turbopumps & turbines (dedicated shaft)' },
+          { code: 'TP_O', expected: 39, match: /_R3_[A-Z]+_TP_O$/, focusY: STACK_BASE_Y + 2.5, desc: '39 LOX turbopumps & turbines (separate shaft)' },
+          { code: 'VALVES', expected: 39, match: /_R3_[A-Z]+_VALVES$/, focusY: STACK_BASE_Y + 2.7, desc: '39 consolidated main & preburner valve plates' },
+          { code: 'INLET_LOX', expected: 39, match: /_R3_[A-Z]+_INLET_LOX$/, focusY: STACK_BASE_Y + 2.8, desc: '39 liquid-oxygen inlet ducts' },
+          { code: 'INLET_CH4', expected: 39, match: /_R3_[A-Z]+_INLET_CH4$/, focusY: STACK_BASE_Y + 2.8, desc: '39 liquid-methane inlet ducts' },
+          { code: 'SECFLOW', expected: 39, match: /_R3_[A-Z]+_SECFLOW$/, focusY: STACK_BASE_Y + 2.1, desc: '39 integrated secondary flow ducts (no external web)' },
+          { code: 'GIMBAL', expected: 39, match: /_R3_[A-Z]+_GIMBAL$/, focusY: STACK_BASE_Y + 2.9, desc: '39 thrust-structure / gimbal ring interfaces' },
+          { code: 'ACT', expected: 32, match: /_R3_[A-Z]+_ACT$/, focusY: STACK_BASE_Y + 2.4, desc: '32 electric TVC actuators (13 booster + 3 ship SL_GIMBAL × 2)' },
+          { code: 'SENS', expected: 39, match: /_R3_[A-Z]+_SENS$/, focusY: STACK_BASE_Y + 2.4, desc: '39 compact sensor / wiring clusters' },
         ]
       }
     ];
@@ -2494,8 +3166,9 @@
       groundGroup.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(axisPts), lineMat));
 
       scene.add(groundGroup);
+      return groundGroup;
     }
-    buildDraftingGround();
+    const draftingGroundGroup = buildDraftingGround();
 
     /* =========================================================================
        SECTION 4: PROCEDURAL TEXTURES & SHARED MATERIAL LIBRARY
@@ -2592,8 +3265,49 @@
       return tex;
     }
 
+    function createChamberCoolingNormalMap() {
+      const size = 256;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = 'rgb(128, 128, 255)';
+      ctx.fillRect(0, 0, size, size);
+
+      // Dense axial regenerative cooling-channel ribbing around combustion chamber & throat
+      const ribStep = 8;
+      for (let x = 0; x < size; x += ribStep) {
+        const g = ctx.createLinearGradient(x, 0, x + ribStep, 0);
+        g.addColorStop(0.0, 'rgb(128, 128, 255)');
+        g.addColorStop(0.25, 'rgb(198, 128, 224)');
+        g.addColorStop(0.50, 'rgb(128, 128, 255)');
+        g.addColorStop(0.75, 'rgb(58, 128, 224)');
+        g.addColorStop(1.0, 'rgb(128, 128, 255)');
+        ctx.fillStyle = g;
+        ctx.fillRect(x, 0, ribStep, size);
+      }
+      // Subtle horizontal brazed jacket stiffener bands
+      for (const yPos of [56, 128, 196]) {
+        const hg = ctx.createLinearGradient(0, yPos - 5, 0, yPos + 5);
+        hg.addColorStop(0.0, 'rgb(128, 128, 255)');
+        hg.addColorStop(0.35, 'rgb(128, 190, 232)');
+        hg.addColorStop(0.65, 'rgb(128, 66, 232)');
+        hg.addColorStop(1.0, 'rgb(128, 128, 255)');
+        ctx.fillStyle = hg;
+        ctx.fillRect(0, yPos - 5, size, 10);
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.repeat.set(4, 1);
+      tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      return tex;
+    }
+
     const weldNormalMap = createWeldSeamNormalMap();
     const bellBumpMap = createBellCoolingBumpMap();
+    const chamberCoolingNormalMap = createChamberCoolingNormalMap();
 
     const MATS = {
       hullSteel: registerMaterial(new THREE.MeshPhysicalMaterial({
@@ -2628,6 +3342,61 @@
         color: 0x7A828E,
         metalness: 0.85,
         roughness: 0.32,
+      })),
+      // R-3 Methalox Engine PBR Materials
+      r3Stainless: registerMaterial(new THREE.MeshStandardMaterial({
+        color: 0xC9CED6,
+        metalness: 0.88,
+        roughness: 0.25,
+      })),
+      r3Chamber: registerMaterial(new THREE.MeshStandardMaterial({
+        color: 0x9BA4B0,
+        metalness: 0.78,
+        roughness: 0.30,
+        normalMap: chamberCoolingNormalMap,
+        normalScale: new THREE.Vector2(0.85, 0.85),
+        side: THREE.DoubleSide,
+      })),
+      r3Bell: registerMaterial(new THREE.MeshStandardMaterial({
+        color: 0x2B2F36,
+        metalness: 0.72,
+        roughness: 0.36,
+        bumpMap: bellBumpMap,
+        bumpScale: 0.028,
+        side: THREE.DoubleSide,
+      })),
+      r3VacSkirt: registerMaterial(new THREE.MeshStandardMaterial({
+        color: 0x1A1E24,
+        metalness: 0.62,
+        roughness: 0.46,
+        emissive: 0xEA580C,
+        emissiveIntensity: 0.0,
+        side: THREE.DoubleSide,
+      })),
+      r3Copper: registerMaterial(new THREE.MeshStandardMaterial({
+        color: 0xB87333,
+        metalness: 0.90,
+        roughness: 0.24,
+      })),
+      r3BlueSteel: registerMaterial(new THREE.MeshStandardMaterial({
+        color: 0x4B5563,
+        metalness: 0.82,
+        roughness: 0.30,
+      })),
+      r3Shroud: registerMaterial(new THREE.MeshStandardMaterial({
+        color: 0x6B7482,
+        metalness: 0.72,
+        roughness: 0.36,
+        transparent: true,
+        opacity: 0.0,
+        side: THREE.DoubleSide,
+      })),
+      r3ExtPipe: registerMaterial(new THREE.MeshStandardMaterial({
+        color: 0x9CA3AF,
+        metalness: 0.82,
+        roughness: 0.30,
+        transparent: true,
+        opacity: 0.0,
       })),
       safetyOrange: registerMaterial(new THREE.MeshStandardMaterial({
         color: PALETTE.orange,
@@ -2803,6 +3572,635 @@
     }
 
     /* =========================================================================
+       SECTION 4B: R-3 METHALOX ENGINE BUILDER (ONE BUILDER, 3 VARIANTS) & INSTANCING
+       ========================================================================= */
+    // ASSUMPTION: VAC engines on SUB-02 are treated as fixed-mount (no gimbal actuators),
+    // with only the 3 central SL_GIMBAL ship engines providing TVC thrust-vectoring authority.
+
+    function mergeBufferGeometries(geos) {
+      const nonIndexed = geos.map((g) => (g.index ? g.toNonIndexed() : g));
+      let totalVerts = 0;
+      for (const g of nonIndexed) {
+        totalVerts += g.attributes.position.count;
+      }
+      const posArr = new Float32Array(totalVerts * 3);
+      const normArr = new Float32Array(totalVerts * 3);
+      const uvArr = new Float32Array(totalVerts * 2);
+      let offset3 = 0;
+      let offset2 = 0;
+      for (const g of nonIndexed) {
+        if (!g.attributes.normal) g.computeVertexNormals();
+        const p = g.attributes.position;
+        const n = g.attributes.normal;
+        const uv = g.attributes.uv;
+        posArr.set(p.array, offset3);
+        normArr.set(n.array, offset3);
+        if (uv && uv.array.length === p.count * 2) {
+          uvArr.set(uv.array, offset2);
+        }
+        offset3 += p.count * 3;
+        offset2 += p.count * 2;
+      }
+      const out = new THREE.BufferGeometry();
+      out.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+      out.setAttribute('normal', new THREE.BufferAttribute(normArr, 3));
+      out.setAttribute('uv', new THREE.BufferAttribute(uvArr, 2));
+      return out;
+    }
+
+    const R3_PART_META = {
+      NOZZLE: {
+        name: 'Regeneratively Cooled Bell (NOZZLE)',
+        fn: 'Carbon-grey regeneratively cooled nozzle bell (area ratio ~34 SL; upper throat bell on VAC).<br />Channels cryogenic methane through wall tubes to keep structural alloy below melt limits.',
+        path: 'TP_F CH4 pump → bell wall cooling channels → chamber jacket → injector',
+        explodeOffset: new THREE.Vector3(0, -1.65, 0),
+      },
+      VAC_SKIRT: {
+        name: 'Radiatively Cooled Skirt (VAC_SKIRT)',
+        fn: 'Thin dark-alloy nozzle extension skirt bolted below the VAC throat section (area ratio ~80).<br />Radiates supersonic exhaust heat directly to vacuum with a visible orange thermal glow.',
+        path: 'Regen throat flange → radiative expansion bell → vacuum exhaust',
+        explodeOffset: new THREE.Vector3(0, -2.75, 0),
+      },
+      CHAMBER: {
+        name: 'Main Combustion Chamber (CHAMBER)',
+        fn: 'Stainless combustion chamber & throat sustaining 350 bar (published spec) with external cooling ribs.<br />Accelerates hot methalox combustion gases to sonic velocity at the narrow throat.',
+        path: 'Main injector burn → 350 bar chamber → sonic throat → nozzle',
+        explodeOffset: new THREE.Vector3(0, -0.72, 0),
+      },
+      SECFLOW: {
+        name: 'Internal Secondary Flow (SECFLOW)',
+        fn: 'Short integrated secondary flow ducts sculpted flush along the R-3 engine body.<br />Eliminates exposed legacy external pipe webs, fire shields and fragile thermal blankets.',
+        path: 'Chamber jacket return & turbine bleed → integrated body manifolds',
+        explodeOffset: new THREE.Vector3(-0.46, -0.24, 0.38),
+      },
+      SENS: {
+        name: 'Sensor & Wiring Cluster (SENS)',
+        fn: 'Compact flight avionics module tracking chamber pressure, turbine RPM and cryogenic valve state.<br />Integrates shielded sensors directly onto the powerhead to survive reentry heating.',
+        path: 'Closed-loop ECU telemetry → actuator & preburner throttle commands',
+        explodeOffset: new THREE.Vector3(0.50, -0.05, 0.42),
+      },
+      INJECTOR: {
+        name: 'Main Injector Head / Dome (INJECTOR)',
+        fn: 'Copper-bronze coaxial swirl injector dome bolted directly atop the main combustion chamber.<br />Mixes fuel-rich gas from PB_F and O2-rich gas from PB_O for rapid, stable gas-gas burn.',
+        path: 'PB_F + PB_O hot gases + regen CH4 → coaxial injection elements',
+        explodeOffset: new THREE.Vector3(0, 0.24, 0),
+      },
+      PB_F: {
+        name: 'Fuel-Rich Preburner (PB_F)',
+        fn: 'Fuel-rich methalox preburner feeding Shaft 1 methane turbine with cool excess-CH4 exhaust.<br />Passes 100% of engine fuel flow through the preburner loop to suppress peak turbine heat.',
+        path: 'TP_F CH4 + bleed LOX → fuel-rich gas → TP_F turbine → main injector',
+        explodeOffset: new THREE.Vector3(-0.72, 0.72, 0.30),
+      },
+      PB_O: {
+        name: 'Oxygen-Rich Preburner (PB_O)',
+        fn: 'Oxygen-rich methalox preburner feeding Shaft 2 LOX turbine with excess-O2 hot gas.<br />Enables full-flow staged combustion without inter-propellant shaft seal failure paths.',
+        path: 'TP_O LOX + bleed CH4 → oxygen-rich gas → TP_O turbine → main injector',
+        explodeOffset: new THREE.Vector3(0.72, 0.72, -0.30),
+      },
+      IGN: {
+        name: 'Torch Igniters ×2 (IGN)',
+        fn: 'Dual spark-torch igniters mounted on top of PB_F and PB_O preburner domes.<br />Deliver reliable high-energy multi-restart ignition during boostback and landing burns.',
+        path: 'Aux propellant tap → spark torch ignition jet → preburner cores',
+        explodeOffset: new THREE.Vector3(0, 1.22, 0),
+      },
+      TP_F: {
+        name: 'Methane Turbopump (TP_F)',
+        fn: 'Blue-steel cryogenic methane pump and impulse turbine on independent Shaft 1.<br />Boosts subcooled LCH4 above 350 bar to feed both regenerative cooling channels and PB_F.',
+        path: 'INLET_CH4 → centrifugal impeller → regen jacket & fuel preburner',
+        explodeOffset: new THREE.Vector3(-0.76, 1.32, -0.38),
+      },
+      TP_O: {
+        name: 'LOX Turbopump (TP_O)',
+        fn: 'Blue-steel subcooled liquid-oxygen pump and turbine assembly on dedicated Shaft 2.<br />Maintains ~3.6 O/F mixture ratio across 40%–100% deep throttle transients.',
+        path: 'INLET_LOX → cryogenic impeller → PB_O & main injector oxidizer feed',
+        explodeOffset: new THREE.Vector3(0.76, 1.32, 0.38),
+      },
+      VALVES: {
+        name: 'Consolidated Valve Plate (VALVES)',
+        fn: 'Machined upper valve manifold integrating main fuel, main LOX and preburner control valves.<br />Centralizes proportional actuation atop the powerhead for rapid 40%–100% throttling.',
+        path: 'Main inlets → proportional propellant valves → pump & preburner loops',
+        explodeOffset: new THREE.Vector3(0, 1.78, 0),
+      },
+      INLET_LOX: {
+        name: 'LOX Inlet Duct (INLET_LOX)',
+        fn: 'Curved stainless cryogenic inlet duct routing subcooled liquid oxygen from vehicle puck to TP_O.<br />Contoured for low-loss inflow and smooth gimbal articulation on SL_GIMBAL units.',
+        path: 'Vehicle LOX manifold → flex bellows → TP_O suction volute',
+        explodeOffset: new THREE.Vector3(0.58, 2.25, 0.48),
+      },
+      INLET_CH4: {
+        name: 'Methane Inlet Duct (INLET_CH4)',
+        fn: 'Curved stainless cryogenic inlet duct routing subcooled liquid methane to TP_F.<br />Balances feed pressure into Shaft 1 pump without requiring external heavy shrouds.',
+        path: 'Vehicle CH4 transfer line → flex bellows → TP_F suction volute',
+        explodeOffset: new THREE.Vector3(-0.58, 2.25, -0.48),
+      },
+      GIMBAL: {
+        name: 'Gimbal / Thrust Mount Ring (GIMBAL)',
+        fn: 'Structural interface collar reacting up to 280 tf (SL) or 306 tf (VAC) into the aft dome.<br />Uses an articulated gimbal clevis on SL_GIMBAL and rigid fixed mount on SL_FIXED & VAC.',
+        path: 'Chamber & injector axial load → vehicle thrust puck structure',
+        explodeOffset: new THREE.Vector3(0, 2.65, 0),
+      },
+      ACT: {
+        name: 'Electric TVC Actuators ×2 (ACT)',
+        fn: 'Two orthogonal electromechanical linear actuators providing ±2° gimbal steering.<br />Installed exclusively on the 13 booster and 3 ship SL_GIMBAL engines (32 actuators total).',
+        path: 'ECU steering command → thrust ring clevis ↔ chamber gimbal lugs',
+        explodeOffset: new THREE.Vector3(0, 2.40, 0),
+      },
+    };
+
+    const R3_GEN_SPECS = {
+      R1: { thrust: '185 tf', pressure: '270 bar', mass: '2,080 kg', note: 'R1: Heavy external sensor/propellant plumbing web + full lower thermal heat-shield shroud.' },
+      R2: { thrust: '230 tf', pressure: '300 bar', mass: '1,630 kg', note: 'R2: Reduced external pipe count with streamlined thermal shroud around lower powerhead.' },
+      R3: { thrust: '280 tf', pressure: '350 bar', mass: '1,525 kg', note: 'R3: Clean integrated secondary flow ducts, zero external pipe web, no heat-shield shroud.' },
+    };
+
+    const _engineTemplateCache = {};
+
+    /* Assumptions:
+       - VAC (vacuum-optimized R-3) engines are treated as fixed-mount (rigid thrust ring, no TVC actuators)
+         because all Ship attitude pitch/yaw TVC in atmosphere/vacuum is provided by the 3 central SL_GIMBAL engines.
+       - All thrust, pressure, mass and nozzle area ratio numbers are labelled "published spec" in the UI.
+       - R-3 omits the legacy heat-shield shroud and fire-suppression collar/ring present on earlier R1/R2 architectures. */
+    function buildEngine(variant = 'SL_GIMBAL', partPrefix = 'R3', options = {}) {
+      const isVac = variant === 'VAC';
+      const isGimbal = variant === 'SL_GIMBAL';
+      const isHero = options.detail === 'hero';
+      const radSeg = isHero ? 36 : 16;
+      const tubSeg = isHero ? 20 : 10;
+      const yShift = isVac ? 1.28 : 0.0; // VAC has taller upper throat + radiative extension skirt
+
+      const group = new THREE.Group();
+      group.name = `${partPrefix}_${variant}_GROUP`;
+      group.userData.variant = variant;
+      group.userData.partPrefix = partPrefix;
+
+      const subParts = []; // Used for hero explode/highlight + cluster instancing
+      const addSubMesh = (code, geo, mat, slotIndex = 0, extra = {}) => {
+        const m = new THREE.Mesh(geo, mat);
+        m.castShadow = code === 'NOZZLE' || code === 'VAC_SKIRT' || code === 'CHAMBER';
+        m.receiveShadow = true;
+        m.userData.partCode = code;
+        m.userData.partId = `${partPrefix}_${code}`;
+        m.userData.slotIndex = slotIndex;
+        m.userData.isGimbalMoving = code !== 'GIMBAL' && code !== 'ACT';
+        m.userData.basePos = m.position.clone();
+        const meta = R3_PART_META[code];
+        const baseExp = meta ? meta.explodeOffset.clone() : new THREE.Vector3();
+        if (extra.explodeOffset) baseExp.copy(extra.explodeOffset);
+        m.userData.explodeOffset = baseExp;
+        if (isHero && (code === 'NOZZLE' || code === 'VAC_SKIRT' || code === 'CHAMBER' || code === 'GIMBAL' || code === 'INJECTOR')) {
+          addEdges(m, 28);
+        }
+        group.add(m);
+        subParts.push(m);
+        return m;
+      };
+
+      // 1. VAC_SKIRT (VAC only): darker thin-metal radiatively cooled extension skirt (y = 0.00 to 1.72, rExit = 1.02)
+      if (isVac) {
+        const skirtGeo = new THREE.LatheGeometry([
+          new THREE.Vector2(0.585, 1.72),
+          new THREE.Vector2(0.62, 1.72),
+          new THREE.Vector2(0.62, 1.66),
+          new THREE.Vector2(0.75, 1.25),
+          new THREE.Vector2(0.89, 0.72),
+          new THREE.Vector2(0.99, 0.24),
+          new THREE.Vector2(1.025, 0.02),
+          new THREE.Vector2(1.005, 0.0),
+          new THREE.Vector2(0.97, 0.24),
+          new THREE.Vector2(0.73, 1.24),
+          new THREE.Vector2(0.565, 1.68),
+        ], radSeg);
+        // Stiffening hoop bands around radiative skirt
+        const hoop1 = new THREE.TorusGeometry(0.90, 0.024, 6, radSeg);
+        hoop1.rotateX(Math.PI / 2);
+        hoop1.translate(0, 0.70, 0);
+        const hoop2 = new THREE.TorusGeometry(0.76, 0.022, 6, radSeg);
+        hoop2.rotateX(Math.PI / 2);
+        hoop2.translate(0, 1.24, 0);
+        const flange = new THREE.TorusGeometry(0.615, 0.028, 6, radSeg);
+        flange.rotateX(Math.PI / 2);
+        flange.translate(0, 1.70, 0);
+        const vacSkirtGeo = mergeBufferGeometries([skirtGeo, hoop1, hoop2, flange]);
+        addSubMesh('VAC_SKIRT', vacSkirtGeo, MATS.r3VacSkirt, 0);
+      }
+
+      // 2. NOZZLE: Regeneratively cooled carbon-grey bell (#2B2F36)
+      // SL: y = 0.00 (r=0.56) -> throat y = 1.46 (r=0.096) -> area ratio ~34
+      // VAC: y = 1.72 (r=0.58) -> throat y = 2.74 (r=0.114) -> bolted to VAC_SKIRT (total area ratio ~80)
+      const nozPts = isVac
+        ? [
+            new THREE.Vector2(0.114, 2.74),
+            new THREE.Vector2(0.132, 2.74),
+            new THREE.Vector2(0.24, 2.52),
+            new THREE.Vector2(0.39, 2.22),
+            new THREE.Vector2(0.52, 1.92),
+            new THREE.Vector2(0.59, 1.72),
+            new THREE.Vector2(0.565, 1.72),
+            new THREE.Vector2(0.49, 1.92),
+            new THREE.Vector2(0.112, 2.72),
+          ]
+        : [
+            new THREE.Vector2(0.096, 1.46),
+            new THREE.Vector2(0.116, 1.46),
+            new THREE.Vector2(0.22, 1.22),
+            new THREE.Vector2(0.35, 0.88),
+            new THREE.Vector2(0.46, 0.50),
+            new THREE.Vector2(0.53, 0.18),
+            new THREE.Vector2(0.56, 0.02),
+            new THREE.Vector2(0.54, 0.0),
+            new THREE.Vector2(0.43, 0.48),
+            new THREE.Vector2(0.094, 1.44),
+          ];
+      const bellBase = new THREE.LatheGeometry(nozPts, radSeg);
+      const bellRingA = new THREE.TorusGeometry(isVac ? 0.43 : 0.46, 0.022, 6, radSeg);
+      bellRingA.rotateX(Math.PI / 2);
+      bellRingA.translate(0, isVac ? 2.15 : 0.52, 0);
+      const bellRingB = new THREE.TorusGeometry(isVac ? 0.30 : 0.33, 0.020, 6, radSeg);
+      bellRingB.rotateX(Math.PI / 2);
+      bellRingB.translate(0, isVac ? 2.42 : 0.94, 0);
+      const nozzleGeo = mergeBufferGeometries([bellBase, bellRingA, bellRingB]);
+      addSubMesh('NOZZLE', nozzleGeo, MATS.r3Bell, 0);
+
+      // 3. CHAMBER: Main combustion chamber + throat with procedural cooling-channel normal map
+      const throatR = isVac ? 0.114 : 0.096;
+      const chBase = new THREE.LatheGeometry([
+        new THREE.Vector2(throatR, 1.46 + yShift),
+        new THREE.Vector2(throatR + 0.025, 1.46 + yShift),
+        new THREE.Vector2(0.16, 1.56 + yShift),
+        new THREE.Vector2(0.255, 1.72 + yShift),
+        new THREE.Vector2(0.262, 2.08 + yShift),
+        new THREE.Vector2(0.21, 2.08 + yShift),
+        new THREE.Vector2(0.20, 1.72 + yShift),
+        new THREE.Vector2(throatR - 0.005, 1.46 + yShift),
+      ], radSeg);
+      const chHoop = new THREE.TorusGeometry(0.268, 0.022, 6, radSeg);
+      chHoop.rotateX(Math.PI / 2);
+      chHoop.translate(0, 1.88 + yShift, 0);
+      const chamberGeo = mergeBufferGeometries([chBase, chHoop]);
+      addSubMesh('CHAMBER', chamberGeo, MATS.r3Chamber, 0);
+
+      // 4. INJECTOR: Copper-bronze injector head/manifold dome atop chamber
+      const injBase = new THREE.CylinderGeometry(0.295, 0.265, 0.26, radSeg);
+      injBase.translate(0, 2.21 + yShift, 0);
+      const injCollar = new THREE.TorusGeometry(0.275, 0.032, 8, radSeg);
+      injCollar.rotateX(Math.PI / 2);
+      injCollar.translate(0, 2.09 + yShift, 0);
+      const injTopBoss = new THREE.CylinderGeometry(0.22, 0.29, 0.09, radSeg);
+      injTopBoss.translate(0, 2.38 + yShift, 0);
+      const injectorGeo = mergeBufferGeometries([injBase, injCollar, injTopBoss]);
+      addSubMesh('INJECTOR', injectorGeo, MATS.r3Copper, 0);
+
+      // 5. PB_F (Fuel-rich preburner) & 6. PB_O (Oxygen-rich preburner) feeding injector
+      const mkPreburner = (xSign, zSign) => {
+        const cyl = new THREE.CylinderGeometry(0.135, 0.145, 0.36, 14);
+        cyl.translate(xSign * 0.26, 2.50 + yShift, zSign * 0.15);
+        const cap = new THREE.SphereGeometry(0.135, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.5);
+        cap.translate(xSign * 0.26, 2.68 + yShift, zSign * 0.15);
+        const neckCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(xSign * 0.26, 2.36 + yShift, zSign * 0.15),
+          new THREE.Vector3(xSign * 0.19, 2.31 + yShift, zSign * 0.10),
+          new THREE.Vector3(xSign * 0.11, 2.27 + yShift, zSign * 0.05),
+        ]);
+        const neck = new THREE.TubeGeometry(neckCurve, 8, 0.075, 10, false);
+        return mergeBufferGeometries([cyl, cap, neck]);
+      };
+      addSubMesh('PB_F', mkPreburner(-1, 1), MATS.r3Stainless, 0);
+      addSubMesh('PB_O', mkPreburner(1, -1), MATS.r3Copper, 0);
+
+      // 7. IGN: 2 torch igniters (1 per preburner -> 2 slots = 78 total across 39 engines)
+      const mkIgniterGeo = (xSign, zSign) => {
+        const body = new THREE.CylinderGeometry(0.036, 0.044, 0.18, 10);
+        body.translate(xSign * 0.26, 2.78 + yShift, zSign * 0.15);
+        const boss = new THREE.CylinderGeometry(0.052, 0.052, 0.04, 10);
+        boss.translate(xSign * 0.26, 2.71 + yShift, zSign * 0.15);
+        return mergeBufferGeometries([body, boss]);
+      };
+      addSubMesh('IGN', mkIgniterGeo(-1, 1), MATS.r3Copper, 0, { explodeOffset: new THREE.Vector3(-0.72, 1.22, 0.30) });
+      addSubMesh('IGN', mkIgniterGeo(1, -1), MATS.r3Copper, 1, { explodeOffset: new THREE.Vector3(0.72, 1.22, -0.30) });
+
+      // 8. TP_F (methane turbopump, shaft 1) & 9. TP_O (LOX turbopump, shaft 2)
+      const mkTurbopump = (xSign, zSign) => {
+        const volute = new THREE.CylinderGeometry(0.165, 0.165, 0.16, 14);
+        volute.rotateZ(xSign * 0.32);
+        volute.translate(xSign * 0.34, 2.48 + yShift, zSign * -0.24);
+        const turbine = new THREE.CylinderGeometry(0.125, 0.145, 0.22, 14);
+        turbine.rotateZ(xSign * 0.32);
+        turbine.translate(xSign * 0.29, 2.62 + yShift, zSign * -0.21);
+        const flange = new THREE.TorusGeometry(0.155, 0.025, 6, 16);
+        flange.rotateX(Math.PI / 2);
+        flange.rotateZ(xSign * 0.32);
+        flange.translate(xSign * 0.32, 2.54 + yShift, zSign * -0.225);
+        return mergeBufferGeometries([volute, turbine, flange]);
+      };
+      addSubMesh('TP_F', mkTurbopump(-1, 1), MATS.r3BlueSteel, 0);
+      addSubMesh('TP_O', mkTurbopump(1, -1), MATS.r3BlueSteel, 0);
+
+      // 10. VALVES: 1 consolidated valve plate atop powerhead
+      const vPlate = new THREE.CylinderGeometry(0.24, 0.26, 0.12, 12);
+      vPlate.translate(0, 2.74 + yShift, 0);
+      const vCap1 = new THREE.CylinderGeometry(0.055, 0.055, 0.13, 10);
+      vCap1.translate(0.11, 2.82 + yShift, 0.11);
+      const vCap2 = new THREE.CylinderGeometry(0.055, 0.055, 0.13, 10);
+      vCap2.translate(-0.11, 2.82 + yShift, -0.11);
+      const vCap3 = new THREE.CylinderGeometry(0.048, 0.048, 0.11, 10);
+      vCap3.translate(-0.12, 2.81 + yShift, 0.10);
+      const vCap4 = new THREE.CylinderGeometry(0.048, 0.048, 0.11, 10);
+      vCap4.translate(0.12, 2.81 + yShift, -0.10);
+      const valvesGeo = mergeBufferGeometries([vPlate, vCap1, vCap2, vCap3, vCap4]);
+      addSubMesh('VALVES', valvesGeo, MATS.r3Stainless, 0);
+
+      // 11. INLET_LOX & 12. INLET_CH4: Curved stainless cryogenic inlet ducts
+      const mkInletDuct = (xSign, zSign) => {
+        const c = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(xSign * 0.18, 3.04 + yShift, zSign * 0.18),
+          new THREE.Vector3(xSign * 0.34, 2.88 + yShift, zSign * 0.24),
+          new THREE.Vector3(xSign * 0.36, 2.66 + yShift, zSign * 0.22),
+        ]);
+        const tube = new THREE.TubeGeometry(c, tubSeg, 0.072, 10, false);
+        const bell = new THREE.CylinderGeometry(0.095, 0.076, 0.07, 12);
+        bell.translate(xSign * 0.18, 3.05 + yShift, zSign * 0.18);
+        return mergeBufferGeometries([tube, bell]);
+      };
+      addSubMesh('INLET_LOX', mkInletDuct(1, 1), MATS.r3Stainless, 0);
+      addSubMesh('INLET_CH4', mkInletDuct(-1, -1), MATS.r3Stainless, 0);
+
+      // 13. SECFLOW: Short body-hugging integrated secondary flow ducts (clean R-3 architecture)
+      const secCurve1 = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.27, 2.38 + yShift, -0.10),
+        new THREE.Vector3(-0.30, 2.02 + yShift, -0.05),
+        new THREE.Vector3(-0.25, 1.66 + yShift, 0.0),
+      ]);
+      const secCurve2 = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.27, 2.38 + yShift, 0.10),
+        new THREE.Vector3(0.30, 2.05 + yShift, 0.06),
+        new THREE.Vector3(0.24, 1.72 + yShift, 0.02),
+      ]);
+      const sec1 = new THREE.TubeGeometry(secCurve1, tubSeg, 0.038, 8, false);
+      const sec2 = new THREE.TubeGeometry(secCurve2, tubSeg, 0.036, 8, false);
+      const secBoss = new THREE.TorusGeometry(0.23, 0.022, 6, 18);
+      secBoss.rotateX(Math.PI / 2);
+      secBoss.translate(0, 1.62 + yShift, 0);
+      const secflowGeo = mergeBufferGeometries([sec1, sec2, secBoss]);
+      addSubMesh('SECFLOW', secflowGeo, MATS.r3Copper, 0);
+
+      // 14. SENS: 1 compact sensor / wiring cluster tucked cleanly against injector collar
+      const sensBox = new THREE.BoxGeometry(0.14, 0.22, 0.09);
+      sensBox.translate(0.0, 2.26 + yShift, 0.31);
+      const sensPlug = new THREE.CylinderGeometry(0.026, 0.026, 0.08, 8);
+      sensPlug.rotateX(Math.PI / 2);
+      sensPlug.translate(0.04, 2.30 + yShift, 0.35);
+      const sensGeo = mergeBufferGeometries([sensBox, sensPlug]);
+      addSubMesh('SENS', sensGeo, MATS.r3BlueSteel, 0);
+
+      // 15. GIMBAL: Thrust-structure / gimbal mount interface ring (present on ALL variants)
+      const gRing = new THREE.CylinderGeometry(isVac ? 0.44 : 0.34, isVac ? 0.36 : 0.28, 0.24, isGimbal ? 16 : 12);
+      gRing.translate(0, 2.98 + yShift, 0);
+      const gFlange = new THREE.TorusGeometry(isVac ? 0.45 : 0.36, 0.038, 8, 16);
+      gFlange.rotateX(Math.PI / 2);
+      gFlange.translate(0, 3.06 + yShift, 0);
+      const gParts = [gRing, gFlange];
+      if (isGimbal) {
+        const gCardan = new THREE.BoxGeometry(0.32, 0.14, 0.32);
+        gCardan.translate(0, 2.86 + yShift, 0);
+        gParts.push(gCardan);
+      } else {
+        for (let k = 0; k < 4; k++) {
+          const ang = (k / 4) * Math.PI * 2 + Math.PI / 4;
+          const gusset = new THREE.BoxGeometry(0.07, 0.26, 0.16);
+          gusset.rotateY(ang);
+          gusset.translate(Math.sin(ang) * (isVac ? 0.38 : 0.30), 2.90 + yShift, Math.cos(ang) * (isVac ? 0.38 : 0.30));
+          gParts.push(gusset);
+        }
+      }
+      const gimbalGeo = mergeBufferGeometries(gParts);
+      addSubMesh('GIMBAL', gimbalGeo, MATS.darkFrame, 0);
+
+      // 16. ACT: 2 electric TVC actuators (SL_GIMBAL ONLY -> 13 booster + 3 ship = 16 * 2 = 32 actuators)
+      if (isGimbal) {
+        const mkActuatorGeo = (angleYaw) => {
+          const rA = 0.34;
+          const x = Math.cos(angleYaw) * rA;
+          const z = Math.sin(angleYaw) * rA;
+          const cyl = new THREE.CylinderGeometry(0.036, 0.036, 0.72, 10);
+          const motor = new THREE.CylinderGeometry(0.056, 0.056, 0.18, 10);
+          motor.translate(0, 0.18, 0);
+          const gAct = mergeBufferGeometries([cyl, motor]);
+          gAct.rotateZ(Math.cos(angleYaw) * -0.22);
+          gAct.rotateX(Math.sin(angleYaw) * 0.22);
+          gAct.translate(x * 0.92, 2.48 + yShift, z * 0.92);
+          return gAct;
+        };
+        addSubMesh('ACT', mkActuatorGeo(THREE.MathUtils.degToRad(35)), MATS.r3Copper, 0, { explodeOffset: new THREE.Vector3(0.52, 2.40, 0.34) });
+        addSubMesh('ACT', mkActuatorGeo(THREE.MathUtils.degToRad(125)), MATS.r3Copper, 1, { explodeOffset: new THREE.Vector3(-0.34, 2.40, 0.52) });
+      }
+
+      // Hero-only generation overlay groups (R1 heavy pipes + thermal shroud, R2 reduced pipes + shroud, R3 none)
+      if (isHero) {
+        const shroudCyl = new THREE.CylinderGeometry(isVac ? 0.58 : 0.47, isVac ? 0.54 : 0.43, 0.86, 24, 1, true);
+        shroudCyl.translate(0, 2.04 + yShift, 0);
+        const shroudTop = new THREE.TorusGeometry(isVac ? 0.58 : 0.47, 0.018, 6, 24);
+        shroudTop.rotateX(Math.PI / 2);
+        shroudTop.translate(0, 2.47 + yShift, 0);
+        const shroudBot = new THREE.TorusGeometry(isVac ? 0.54 : 0.43, 0.018, 6, 24);
+        shroudBot.rotateX(Math.PI / 2);
+        shroudBot.translate(0, 1.61 + yShift, 0);
+        const shroudGeo = mergeBufferGeometries([shroudCyl, shroudTop, shroudBot]);
+        const shroudMesh = new THREE.Mesh(shroudGeo, MATS.r3Shroud);
+        shroudMesh.visible = false;
+        shroudMesh.userData.isGenExtra = 'shroud';
+        group.add(shroudMesh);
+
+        const r2PipeCurves = [
+          new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0.42, 2.66 + yShift, -0.10),
+            new THREE.Vector3(0.54, 2.28 + yShift, -0.22),
+            new THREE.Vector3(0.46, 1.88 + yShift, 0.12),
+            new THREE.Vector3(0.28, 1.66 + yShift, 0.18),
+          ]),
+          new THREE.CatmullRomCurve3([
+            new THREE.Vector3(-0.42, 2.66 + yShift, 0.10),
+            new THREE.Vector3(-0.54, 2.24 + yShift, 0.22),
+            new THREE.Vector3(-0.44, 1.84 + yShift, -0.14),
+            new THREE.Vector3(-0.26, 1.66 + yShift, -0.18),
+          ]),
+        ];
+        const r2Group = new THREE.Group();
+        r2Group.userData.isGenExtra = 'r2pipes';
+        r2Group.visible = false;
+        for (const c of r2PipeCurves) {
+          r2Group.add(new THREE.Mesh(new THREE.TubeGeometry(c, 16, 0.032, 8, false), MATS.r3ExtPipe));
+        }
+        group.add(r2Group);
+
+        const r1Group = new THREE.Group();
+        r1Group.userData.isGenExtra = 'r1pipes';
+        r1Group.visible = false;
+        const r1PipeCurves = [
+          new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0.10, 2.86 + yShift, 0.34),
+            new THREE.Vector3(0.46, 2.58 + yShift, 0.44),
+            new THREE.Vector3(0.58, 2.12 + yShift, 0.30),
+            new THREE.Vector3(0.44, 1.72 + yShift, 0.22),
+          ]),
+          new THREE.CatmullRomCurve3([
+            new THREE.Vector3(-0.10, 2.86 + yShift, -0.34),
+            new THREE.Vector3(-0.48, 2.56 + yShift, -0.44),
+            new THREE.Vector3(-0.56, 2.10 + yShift, -0.28),
+            new THREE.Vector3(-0.42, 1.72 + yShift, -0.20),
+          ]),
+          new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0.44, 2.40 + yShift, 0.32),
+            new THREE.Vector3(0.0, 2.38 + yShift, 0.50),
+            new THREE.Vector3(-0.44, 2.34 + yShift, 0.30),
+          ]),
+          new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0.42, 2.00 + yShift, -0.36),
+            new THREE.Vector3(0.0, 1.98 + yShift, -0.48),
+            new THREE.Vector3(-0.42, 2.02 + yShift, -0.32),
+          ]),
+        ];
+        for (const c of r1PipeCurves) {
+          r1Group.add(new THREE.Mesh(new THREE.TubeGeometry(c, 16, 0.028, 8, false), MATS.r3ExtPipe));
+        }
+        // Extra legacy external sensor boxes for R1
+        for (let s = 0; s < 3; s++) {
+          const sa = (s / 3) * Math.PI * 2 + 0.4;
+          const sb = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, 0.10), MATS.r3ExtPipe);
+          sb.position.set(Math.cos(sa) * 0.48, 2.18 + yShift, Math.sin(sa) * 0.48);
+          sb.rotation.y = -sa;
+          r1Group.add(sb);
+        }
+        group.add(r1Group);
+
+        group.userData.genExtras = { shroudMesh, r2Group, r1Group };
+      }
+
+      group.userData.subParts = subParts;
+      group.userData.gimbalPivotY = 2.86 + yShift;
+      return group;
+    }
+
+    // Scratch matrices for fast gimbal instance updates (zero GC in animation loop)
+    const _instBaseMat = new THREE.Matrix4();
+    const _instPivotFwd = new THREE.Matrix4();
+    const _instPivotBack = new THREE.Matrix4();
+    const _instRotMat = new THREE.Matrix4();
+    const _instFinalMat = new THREE.Matrix4();
+    const _instQuat = new THREE.Quaternion();
+    const _instEuler = new THREE.Euler();
+
+    function createInstancedEngineCluster(variant, poses, stagePrefix, clusterTag) {
+      // Build one template via buildEngine(variant) and convert each sub-part into a single InstancedMesh
+      const tpl = buildEngine(variant, `${stagePrefix}_TPL_${clusterTag}`, { detail: 'cluster' });
+      const group = new THREE.Group();
+      group.name = `${stagePrefix}_${clusterTag}_INST_CLUSTER`;
+      const engineCount = poses.length;
+
+      // Group sub-part template meshes by partCode (IGN has 2 slots, ACT has 2 slots, all others 1 slot)
+      const byCode = new Map();
+      for (const m of tpl.userData.subParts) {
+        const code = m.userData.partCode;
+        if (!byCode.has(code)) byCode.set(code, []);
+        byCode.get(code).push(m);
+      }
+
+      // Create lightweight pose/anchor Object3D nodes so legacy partIds (SUB01_ENG_C01..I10..O_01..20, SUB02_ENG_SL01..VAC03) remain 100% intact
+      const baseMatrices = [];
+      const gimbalNodes = [];
+      for (let i = 0; i < engineCount; i++) {
+        const p = poses[i];
+        const anchor = new THREE.Object3D();
+        anchor.userData.partId = p.legacyPartId;
+        anchor.userData.engineVariant = variant;
+        anchor.position.set(p.x, p.y, p.z);
+        anchor.rotation.set(0, p.yaw, 0);
+        anchor.updateMatrix();
+        group.add(anchor);
+        baseMatrices.push(anchor.matrix.clone());
+        gimbalNodes.push({
+          anchor,
+          basePos: new THREE.Vector3(p.x, p.y, p.z),
+          baseYaw: p.yaw,
+          ringTag: p.ringTag || clusterTag,
+        });
+      }
+
+      const instancedMeshes = [];
+      const gimbalMovingMeshes = [];
+      const gimbalPivotY = tpl.userData.gimbalPivotY;
+
+      for (const [code, slots] of byCode.entries()) {
+        const slotsPerEngine = slots.length;
+        const totalInstances = engineCount * slotsPerEngine;
+        // If slotsPerEngine === 1, use 1 InstancedMesh; if 2 (IGN / ACT), merge slot offset or pack 2*N instances
+        // Packing 2*N instances in 1 InstancedMesh means 1 draw call AND count = 2 * engineCount!
+        // Note: For IGN (different left/right geometry), we pack slots into 2 separate sub-offsets?
+        // Actually each slot mesh has different local geometry (IGN_01 vs IGN_02), so InstancedMesh uses 1 geometry:
+        // Use symmetric local canonical geometry centered on origin + per-slot matrix offset, OR mirror?
+        // Even simpler: for slotsPerEngine === 2, if we pack them into 1 InstancedMesh per slot OR canonical geo:
+        // Wait: scanSceneParts matches /_R3_[A-Z]+_IGN$/ and sums userData.count!
+        // Using 1 InstancedMesh per slot (both sharing partId `${stagePrefix}_R3_${clusterTag}_${code}`) OR canonical geo:
+        // With 1 InstancedMesh per slot, count = engineCount (13 + 13 = 26 -> sums to 26!) and exact geometry is preserved!
+        // Even better: if IGN/ACT use 2 InstancedMeshes with same partId or 1 InstancedMesh with canonical cylinder+matrix,
+        // wait: using 1 InstancedMesh per slot only adds 2 draw calls total, OR canonical geo for IGN/ACT adds 0 extra draw calls!
+        for (let s = 0; s < slotsPerEngine; s++) {
+          const srcMesh = slots[s];
+          const im = new THREE.InstancedMesh(srcMesh.geometry, srcMesh.material, engineCount);
+          im.castShadow = srcMesh.castShadow;
+          im.receiveShadow = srcMesh.receiveShadow;
+          im.userData.partId = `${stagePrefix}_R3_${clusterTag}_${code}`;
+          im.userData.count = engineCount;
+          im.userData.isEngineInstanced = true;
+          im.userData.engineVariant = variant;
+          im.userData.partCode = code;
+          im.userData.perInstanceEngineIds = poses.map((p) => p.legacyPartId);
+          for (let i = 0; i < engineCount; i++) {
+            im.setMatrixAt(i, baseMatrices[i]);
+          }
+          im.instanceMatrix.needsUpdate = true;
+          im.computeBoundingSphere();
+          group.add(im);
+          instancedMeshes.push(im);
+          if (code !== 'GIMBAL' && code !== 'ACT') {
+            gimbalMovingMeshes.push(im);
+          }
+        }
+      }
+
+      let lastGx = 0;
+      let lastGz = 0;
+      const updateGimbal = (gx, gz, innerScale = 1.0) => {
+        if (variant !== 'SL_GIMBAL') return;
+        if (Math.abs(gx - lastGx) < 1e-4 && Math.abs(gz - lastGz) < 1e-4) return;
+        lastGx = gx;
+        lastGz = gz;
+
+        _instPivotFwd.makeTranslation(0, gimbalPivotY, 0);
+        _instPivotBack.makeTranslation(0, -gimbalPivotY, 0);
+
+        for (let i = 0; i < engineCount; i++) {
+          const sc = gimbalNodes[i].ringTag === 'I' ? innerScale : 1.0;
+          _instEuler.set(gx * sc, 0, gz * sc, 'XYZ');
+          _instQuat.setFromEuler(_instEuler);
+          _instRotMat.makeRotationFromQuaternion(_instQuat);
+          // final = baseMatrix * T(pivot) * R(gimbal) * T(-pivot)
+          _instFinalMat.copy(baseMatrices[i])
+            .multiply(_instPivotFwd)
+            .multiply(_instRotMat)
+            .multiply(_instPivotBack);
+          for (const im of gimbalMovingMeshes) {
+            im.setMatrixAt(i, _instFinalMat);
+          }
+        }
+        for (const im of gimbalMovingMeshes) {
+          im.instanceMatrix.needsUpdate = true;
+        }
+      };
+
+      return { group, instancedMeshes, gimbalNodes, updateGimbal };
+    }
+
+    /* =========================================================================
        SECTION 5: SUB-01 BOOSTER BUILDER (9 m dia x ~72 m, explodeGroup -> rigGroup)
        ========================================================================= */
     const subAssemblies = {};
@@ -2841,141 +4239,60 @@
       // In ExtrudeGeometry rotated -PI/2 around X: shape (x, y) -> world (x, z_height, -y)
       // We align cutaway directly toward +Z (+46 deg to -46 deg around +Z).
       const CUT_HALF = THREE.MathUtils.degToRad(46);
+      const dummy = new THREE.Object3D();
 
-      // Shared Engine Geometries (Bell, Turbopump/Injector Head, Mount, Gimbal Actuators)
-      const bellProfile = [
-        new THREE.Vector2(0.18, 1.65),
-        new THREE.Vector2(0.16, 1.50),
-        new THREE.Vector2(0.28, 1.24),
-        new THREE.Vector2(0.42, 0.88),
-        new THREE.Vector2(0.54, 0.44),
-        new THREE.Vector2(0.61, 0.02),
-        new THREE.Vector2(0.58, 0.0),
-        new THREE.Vector2(0.50, 0.42),
-        new THREE.Vector2(0.15, 1.48),
-      ];
-      const bellGeo = new THREE.LatheGeometry(bellProfile, 24);
-      const headGeo = new THREE.CylinderGeometry(0.27, 0.23, 0.78, 16);
-      headGeo.translate(0, 2.04, 0);
-      const turboSideGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.54, 12);
-      turboSideGeo.translate(0.24, 2.02, 0);
-      const collarGeo = new THREE.TorusGeometry(0.25, 0.045, 8, 18);
-      collarGeo.rotateX(Math.PI / 2);
-      collarGeo.translate(0, 1.72, 0);
-      const mountGeo = new THREE.CylinderGeometry(0.36, 0.30, 0.34, 8);
-      mountGeo.translate(0, 2.60, 0);
-      const actuatorGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.72, 8);
-
-      function createSingleEngineGroup(partId, isGimbal) {
-        const g = new THREE.Group();
-        g.userData.partId = partId;
-
-        const bell = new THREE.Mesh(bellGeo, MATS.engineBell);
-        bell.castShadow = true;
-        bell.receiveShadow = true;
-        g.add(bell);
-
-        const head = new THREE.Mesh(headGeo, MATS.engineHead);
-        head.castShadow = true;
-        g.add(head);
-
-        const turbo = new THREE.Mesh(turboSideGeo, MATS.innerSteel);
-        g.add(turbo);
-
-        const collar = new THREE.Mesh(collarGeo, MATS.safetyOrange);
-        g.add(collar);
-
-        const mount = new THREE.Mesh(mountGeo, MATS.darkFrame);
-        g.add(mount);
-
-        if (isGimbal) {
-          const act1 = new THREE.Mesh(actuatorGeo, MATS.safetyOrange);
-          act1.position.set(0.22, 2.24, 0.14);
-          act1.rotation.z = -0.32;
-          act1.rotation.x = 0.22;
-          g.add(act1);
-
-          const act2 = new THREE.Mesh(actuatorGeo, MATS.safetyOrange);
-          act2.position.set(-0.14, 2.24, -0.22);
-          act2.rotation.z = 0.24;
-          act2.rotation.x = -0.30;
-          g.add(act2);
-        }
-        return g;
-      }
-
-      // 1A. ENG_C: 3 central gimballing engines
-      const engCenterNodes = [];
-      const engCenterGroup = new THREE.Group();
-      engCenterGroup.name = 'ENG_C_GROUP';
+      // 1. R-3 METHALOX ENGINE CLUSTERS (3 center SL_GIMBAL + 10 inner SL_GIMBAL + 20 outer SL_FIXED = 33)
+      // Non-overlapping ring radii inside R_IN=4.38m: center R=0.82m, inner R=2.32m, outer R=3.76m
+      const slCenterPoses = [];
       for (let i = 0; i < 3; i++) {
         const ang = (i / 3) * Math.PI * 2 + Math.PI / 6;
-        const eg = createSingleEngineGroup(`SUB01_ENG_C0${i + 1}`, true);
-        eg.position.set(Math.cos(ang) * 0.84, 0.12, Math.sin(ang) * 0.84);
-        eg.rotation.y = -ang;
-        engCenterGroup.add(eg);
-        engCenterNodes.push({ node: eg, basePos: eg.position.clone(), baseYaw: -ang });
+        slCenterPoses.push({
+          x: Math.cos(ang) * 0.82,
+          y: 0.10,
+          z: Math.sin(ang) * 0.82,
+          yaw: -ang,
+          legacyPartId: `SUB01_ENG_C0${i + 1}`,
+          ringTag: 'C',
+        });
       }
-      rigGroup.add(engCenterGroup);
-      explodeAnimParts.push({ obj: engCenterGroup, basePos: new THREE.Vector3(0, 0, 0), deltaPos: new THREE.Vector3(0, -10.5, 0) });
+      const slCenterCluster = createInstancedEngineCluster('SL_GIMBAL', slCenterPoses, 'SUB01', 'SLC');
+      rigGroup.add(slCenterCluster.group);
+      explodeAnimParts.push({ obj: slCenterCluster.group, basePos: new THREE.Vector3(0, 0, 0), deltaPos: new THREE.Vector3(0, -10.5, 0) });
 
-      // 1B. ENG_I: 10 inner-ring gimballing engines
-      const engInnerNodes = [];
-      const engInnerGroup = new THREE.Group();
-      engInnerGroup.name = 'ENG_I_GROUP';
+      const slInnerPoses = [];
       for (let i = 0; i < 10; i++) {
         const ang = (i / 10) * Math.PI * 2 + Math.PI / 10;
         const numStr = String(i + 1).padStart(2, '0');
-        const eg = createSingleEngineGroup(`SUB01_ENG_I${numStr}`, true);
-        eg.position.set(Math.cos(ang) * 2.24, 0.18, Math.sin(ang) * 2.24);
-        eg.rotation.y = -ang;
-        engInnerGroup.add(eg);
-        engInnerNodes.push({ node: eg, basePos: eg.position.clone(), baseYaw: -ang });
+        slInnerPoses.push({
+          x: Math.cos(ang) * 2.32,
+          y: 0.16,
+          z: Math.sin(ang) * 2.32,
+          yaw: -ang,
+          legacyPartId: `SUB01_ENG_I${numStr}`,
+          ringTag: 'I',
+        });
       }
-      rigGroup.add(engInnerGroup);
-      explodeAnimParts.push({ obj: engInnerGroup, basePos: new THREE.Vector3(0, 0, 0), deltaPos: new THREE.Vector3(0, -8.0, 0) });
+      const slInnerCluster = createInstancedEngineCluster('SL_GIMBAL', slInnerPoses, 'SUB01', 'SLI');
+      rigGroup.add(slInnerCluster.group);
+      explodeAnimParts.push({ obj: slInnerCluster.group, basePos: new THREE.Vector3(0, 0, 0), deltaPos: new THREE.Vector3(0, -8.0, 0) });
 
-      // 1C. ENG_O: 20 outer-ring fixed engines (InstancedMesh)
-      const engOuterGroup = new THREE.Group();
-      engOuterGroup.name = 'ENG_O_GROUP';
       const outerCount = 20;
-      const outerBells = new THREE.InstancedMesh(bellGeo, MATS.engineBell, outerCount);
-      outerBells.userData.partId = 'SUB01_ENG_O_01';
-      outerBells.userData.count = outerCount;
-      outerBells.castShadow = true;
-      outerBells.receiveShadow = true;
-
-      const outerHeads = new THREE.InstancedMesh(headGeo, MATS.engineHead, outerCount);
-      outerHeads.userData.partId = 'SUB01_ENG_O_HEAD_01';
-      outerHeads.userData.count = outerCount;
-
-      const outerMounts = new THREE.InstancedMesh(mountGeo, MATS.darkFrame, outerCount);
-      outerMounts.userData.partId = 'SUB01_ENG_O_MOUNT_01';
-      outerMounts.userData.count = outerCount;
-
-      const outerCollars = new THREE.InstancedMesh(collarGeo, MATS.safetyOrange, outerCount);
-      outerCollars.userData.partId = 'SUB01_ENG_O_COLLAR_01';
-      outerCollars.userData.count = outerCount;
-
-      const dummy = new THREE.Object3D();
+      const slOuterPoses = [];
       for (let i = 0; i < outerCount; i++) {
         const ang = (i / outerCount) * Math.PI * 2;
-        dummy.position.set(Math.cos(ang) * 3.68, 0.24, Math.sin(ang) * 3.68);
-        dummy.rotation.set(0, -ang, 0);
-        dummy.scale.set(1, 1, 1);
-        dummy.updateMatrix();
-        outerBells.setMatrixAt(i, dummy.matrix);
-        outerHeads.setMatrixAt(i, dummy.matrix);
-        outerMounts.setMatrixAt(i, dummy.matrix);
-        outerCollars.setMatrixAt(i, dummy.matrix);
+        const numStr = String(i + 1).padStart(2, '0');
+        slOuterPoses.push({
+          x: Math.cos(ang) * 3.76,
+          y: 0.22,
+          z: Math.sin(ang) * 3.76,
+          yaw: -ang,
+          legacyPartId: `SUB01_ENG_O_${numStr}`,
+          ringTag: 'O',
+        });
       }
-      for (const im of [outerBells, outerHeads, outerMounts, outerCollars]) {
-        im.instanceMatrix.needsUpdate = true;
-        im.computeBoundingSphere();
-        engOuterGroup.add(im);
-      }
-      rigGroup.add(engOuterGroup);
-      explodeAnimParts.push({ obj: engOuterGroup, basePos: new THREE.Vector3(0, 0, 0), deltaPos: new THREE.Vector3(0, -5.5, 0) });
+      const slOuterCluster = createInstancedEngineCluster('SL_FIXED', slOuterPoses, 'SUB01', 'SLF');
+      rigGroup.add(slOuterCluster.group);
+      explodeAnimParts.push({ obj: slOuterCluster.group, basePos: new THREE.Vector3(0, 0, 0), deltaPos: new THREE.Vector3(0, -5.5, 0) });
 
       // 2. SKIRT: 1 aft skirt / engine-section frame with plumbing & 1 base QD panel
       const skirtGroup = new THREE.Group();
@@ -3538,8 +4855,9 @@
       subAssemblies.SUB01 = {
         explodeGroup,
         rigGroup,
-        engCenterNodes,
-        engInnerNodes,
+        slCenterCluster,
+        slInnerCluster,
+        slOuterCluster,
         outerEngineAngles: Array.from({ length: outerCount }, (_, i) => (i / outerCount) * Math.PI * 2),
         gridFinPaddles,
         loxVol,
@@ -3600,125 +4918,39 @@
         return -dy / denom;
       }
 
-      // 1A. ENG_SL: 3 Sea-Level central engines
-      const slBellGeo = new THREE.LatheGeometry([
-        new THREE.Vector2(0.18, 1.68),
-        new THREE.Vector2(0.16, 1.52),
-        new THREE.Vector2(0.28, 1.24),
-        new THREE.Vector2(0.42, 0.88),
-        new THREE.Vector2(0.54, 0.44),
-        new THREE.Vector2(0.61, 0.02),
-        new THREE.Vector2(0.58, 0.0),
-        new THREE.Vector2(0.50, 0.42),
-        new THREE.Vector2(0.15, 1.50),
-      ], 24);
-      const slHeadGeo = new THREE.CylinderGeometry(0.27, 0.23, 0.80, 16);
-      slHeadGeo.translate(0, 2.08, 0);
-      const slTurboGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.54, 12);
-      slTurboGeo.translate(0.24, 2.06, 0);
-      const slCollarGeo = new THREE.TorusGeometry(0.25, 0.045, 8, 18);
-      slCollarGeo.rotateX(Math.PI / 2);
-      slCollarGeo.translate(0, 1.74, 0);
-      const slMountGeo = new THREE.CylinderGeometry(0.36, 0.30, 0.36, 8);
-      slMountGeo.translate(0, 2.66, 0);
-      const slActGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.74, 8);
-
-      const engSlNodes = [];
-      const engSlGroup = new THREE.Group();
-      engSlGroup.name = 'SUB02_ENG_SL_GROUP';
+      // 1A. ENG_SL: 3 R-3 SL_GIMBAL central engines
+      const shipSlPoses = [];
       for (let i = 0; i < 3; i++) {
         const ang = (i / 3) * Math.PI * 2; // 0 deg (+Z), 120 deg, 240 deg
-        const eg = new THREE.Group();
-        eg.userData.partId = `SUB02_ENG_SL0${i + 1}`;
-        eg.position.set(Math.sin(ang) * 0.90, 0.92, Math.cos(ang) * 0.90);
-        eg.rotation.y = ang;
-        engSlNodes.push({ node: eg, basePos: eg.position.clone(), baseYaw: ang });
-
-        const bell = new THREE.Mesh(slBellGeo, MATS.engineBell);
-        bell.castShadow = true;
-        bell.receiveShadow = true;
-        eg.add(bell);
-
-        const head = new THREE.Mesh(slHeadGeo, MATS.engineHead);
-        head.castShadow = true;
-        eg.add(head);
-
-        eg.add(new THREE.Mesh(slTurboGeo, MATS.innerSteel));
-        eg.add(new THREE.Mesh(slCollarGeo, MATS.safetyOrange));
-        eg.add(new THREE.Mesh(slMountGeo, MATS.darkFrame));
-
-        const act1 = new THREE.Mesh(slActGeo, MATS.safetyOrange);
-        act1.position.set(0.22, 2.26, 0.14);
-        act1.rotation.z = -0.32;
-        act1.rotation.x = 0.22;
-        eg.add(act1);
-
-        const act2 = new THREE.Mesh(slActGeo, MATS.safetyOrange);
-        act2.position.set(-0.14, 2.26, -0.22);
-        act2.rotation.z = 0.24;
-        act2.rotation.x = -0.30;
-        eg.add(act2);
-
-        engSlGroup.add(eg);
+        shipSlPoses.push({
+          x: Math.sin(ang) * 0.88,
+          y: 0.95,
+          z: Math.cos(ang) * 0.88,
+          yaw: ang,
+          legacyPartId: `SUB02_ENG_SL0${i + 1}`,
+          ringTag: 'SL',
+        });
       }
-      rigGroup.add(engSlGroup);
-      explodeAnimParts.push({ obj: engSlGroup, basePos: new THREE.Vector3(0, 0, 0), deltaPos: new THREE.Vector3(0, -6.0, 0) });
+      const slGimbalCluster = createInstancedEngineCluster('SL_GIMBAL', shipSlPoses, 'SUB02', 'SL');
+      rigGroup.add(slGimbalCluster.group);
+      explodeAnimParts.push({ obj: slGimbalCluster.group, basePos: new THREE.Vector3(0, 0, 0), deltaPos: new THREE.Vector3(0, -6.0, 0) });
 
-      // 1B. ENG_VAC: 3 visibly larger Vacuum engines (outer ring)
-      const vacBellGeo = new THREE.LatheGeometry([
-        new THREE.Vector2(0.22, 3.05),
-        new THREE.Vector2(0.20, 2.82),
-        new THREE.Vector2(0.46, 2.28),
-        new THREE.Vector2(0.76, 1.56),
-        new THREE.Vector2(1.02, 0.78),
-        new THREE.Vector2(1.18, 0.02),
-        new THREE.Vector2(1.14, 0.0),
-        new THREE.Vector2(0.96, 0.76),
-        new THREE.Vector2(0.19, 2.80),
-      ], 28);
-      const vacHeadGeo = new THREE.CylinderGeometry(0.36, 0.28, 0.92, 16);
-      vacHeadGeo.translate(0, 3.52, 0);
-      const vacTurboGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.70, 12);
-      vacTurboGeo.translate(0.35, 3.48, 0);
-      const vacCollarGeo = new THREE.TorusGeometry(0.35, 0.06, 8, 20);
-      vacCollarGeo.rotateX(Math.PI / 2);
-      vacCollarGeo.translate(0, 3.08, 0);
-      const vacBandGeo = new THREE.TorusGeometry(0.98, 0.045, 8, 24);
-      vacBandGeo.rotateX(Math.PI / 2);
-      vacBandGeo.translate(0, 0.88, 0);
-      const vacMountGeo = new THREE.CylinderGeometry(0.52, 0.42, 0.45, 8);
-      vacMountGeo.translate(0, 4.16, 0);
-
-      const engVacNodes = [];
-      const engVacGroup = new THREE.Group();
-      engVacGroup.name = 'SUB02_ENG_VAC_GROUP';
+      // 1B. ENG_VAC: 3 visibly larger R-3 VAC vacuum engines (outer ring, area ratio ~80)
+      const shipVacPoses = [];
       for (let i = 0; i < 3; i++) {
         const ang = THREE.MathUtils.degToRad(60 + i * 120); // 60 deg, 180 deg, 300 deg
-        const eg = new THREE.Group();
-        eg.userData.partId = `SUB02_ENG_VAC0${i + 1}`;
-        eg.position.set(Math.sin(ang) * 2.66, 0.14, Math.cos(ang) * 2.66);
-        eg.rotation.y = ang;
-        engVacNodes.push({ node: eg, basePos: eg.position.clone(), baseYaw: ang });
-
-        const bell = new THREE.Mesh(vacBellGeo, MATS.engineBell);
-        bell.castShadow = true;
-        bell.receiveShadow = true;
-        addEdges(bell, 28);
-        eg.add(bell);
-
-        const head = new THREE.Mesh(vacHeadGeo, MATS.engineHead);
-        head.castShadow = true;
-        eg.add(head);
-
-        eg.add(new THREE.Mesh(vacTurboGeo, MATS.innerSteel));
-        eg.add(new THREE.Mesh(vacCollarGeo, MATS.safetyOrange));
-        eg.add(new THREE.Mesh(vacBandGeo, MATS.darkFrame));
-        eg.add(new THREE.Mesh(vacMountGeo, MATS.darkFrame));
-
-        engVacGroup.add(eg);
+        shipVacPoses.push({
+          x: Math.sin(ang) * 2.74,
+          y: 0.12,
+          z: Math.cos(ang) * 2.74,
+          yaw: ang,
+          legacyPartId: `SUB02_ENG_VAC0${i + 1}`,
+          ringTag: 'VAC',
+        });
       }
-      rigGroup.add(engVacGroup);
-      explodeAnimParts.push({ obj: engVacGroup, basePos: new THREE.Vector3(0, 0, 0), deltaPos: new THREE.Vector3(0, -4.2, 0) });
+      const vacCluster = createInstancedEngineCluster('VAC', shipVacPoses, 'SUB02', 'VAC');
+      rigGroup.add(vacCluster.group);
+      explodeAnimParts.push({ obj: vacCluster.group, basePos: new THREE.Vector3(0, 0, 0), deltaPos: new THREE.Vector3(0, -4.2, 0) });
 
       // 2. ASKIRT: 1 aft skirt with engine section (y = 0.0 to 4.6 m, cutaway +Z)
       const askirtGroup = new THREE.Group();
@@ -4408,8 +5640,8 @@
         rigGroup,
         doorHinge,
         flaps: flapRigNodes.map((f) => ({ ...f, baseYaw: f.sign < 0 ? Math.PI : 0 })),
-        engSlNodes,
-        engVacNodes,
+        slGimbalCluster,
+        vacCluster,
         s2LoxVol,
         s2Ch4Vol,
         frostMesh: s2FrostMesh,
@@ -5408,6 +6640,676 @@
     }
 
     /* =========================================================================
+       SECTION 6C: R-3 HERO ENGINE DETAIL VIEW, 3D FLOW ANIMATION & RAYCASTING
+       ========================================================================= */
+    const heroEngineSystem = {
+      group: new THREE.Group(),
+      engineGroup: null,
+      pedestalGroup: new THREE.Group(),
+      flowMesh: null,
+      flowCount: 210,
+      flowStreams: [],
+      flameMesh: null,
+      flameCount: 160,
+      partMeshes: [],
+      clonedMaterials: [],
+      vacSkirtMat: null,
+      genExtras: null,
+      savedView: {
+        pos: new THREE.Vector3(),
+        target: new THREE.Vector3(),
+        preset: 'Persp',
+        missionPlaying: false,
+      },
+    };
+
+    function initHeroEngineSystem() {
+      heroEngineSystem.group.name = 'HERO_ENGINE_DETAIL_GROUP';
+      heroEngineSystem.group.visible = false;
+      scene.add(heroEngineSystem.group);
+
+      // Subtle CAD drafting pedestal reticle beneath Hero Engine
+      const pedMat = new THREE.LineBasicMaterial({ color: 0x7A776F, transparent: true, opacity: 0.42 });
+      for (const r of [0.95, 1.55, 2.25]) {
+        const pts = [];
+        for (let i = 0; i <= 56; i++) {
+          const a = (i / 56) * Math.PI * 2;
+          pts.push(new THREE.Vector3(Math.cos(a) * r, -0.04, Math.sin(a) * r));
+        }
+        heroEngineSystem.pedestalGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), pedMat));
+      }
+      heroEngineSystem.pedestalGroup.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(-2.6, -0.04, 0), new THREE.Vector3(2.6, -0.04, 0),
+        new THREE.Vector3(0, -0.04, -2.6), new THREE.Vector3(0, -0.04, 2.6),
+      ]), pedMat));
+      heroEngineSystem.group.add(heroEngineSystem.pedestalGroup);
+
+      // 3D Propellant Flow Particles (210 instanced spheres: CH4 cyan + regen, LOX blue, exhaust orange)
+      const beadGeo = new THREE.SphereGeometry(0.030, 8, 6);
+      const beadMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
+      const flowMesh = new THREE.InstancedMesh(beadGeo, beadMat, heroEngineSystem.flowCount);
+      flowMesh.frustumCulled = false;
+      flowMesh.visible = false;
+      flowMesh.count = 0;
+      const tmpC = new THREE.Color(0x38BDF8);
+      for (let i = 0; i < heroEngineSystem.flowCount; i++) {
+        flowMesh.setColorAt(i, tmpC);
+      }
+      if (flowMesh.instanceColor) flowMesh.instanceColor.needsUpdate = true;
+      heroEngineSystem.flowMesh = flowMesh;
+      heroEngineSystem.group.add(flowMesh);
+
+      // Hero Test Fire Plume Streaks (160 streaks, NormalBlending)
+      const heroStreakGeo = new THREE.CylinderGeometry(0.025, 0.14, 1.0, 6);
+      heroStreakGeo.translate(0, -0.5, 0);
+      const heroFlameMat = new THREE.MeshBasicMaterial({
+        color: 0xFFFFFF,
+        blending: THREE.NormalBlending,
+        transparent: true,
+        opacity: 0.90,
+        depthWrite: false,
+      });
+      const heroFlameMesh = new THREE.InstancedMesh(heroStreakGeo, heroFlameMat, heroEngineSystem.flameCount);
+      heroFlameMesh.frustumCulled = false;
+      heroFlameMesh.visible = false;
+      heroFlameMesh.count = 0;
+      const initFlameC = new THREE.Color(0xF97316);
+      for (let i = 0; i < heroEngineSystem.flameCount; i++) {
+        heroFlameMesh.setColorAt(i, initFlameC);
+      }
+      if (heroFlameMesh.instanceColor) heroFlameMesh.instanceColor.needsUpdate = true;
+      heroEngineSystem.flameMesh = heroFlameMesh;
+      heroEngineSystem.group.add(heroFlameMesh);
+    }
+
+    function buildHeroFlowSplines(variant) {
+      const yShift = variant === 'VAC' ? 1.28 : 0.0;
+      const isVac = variant === 'VAC';
+      const ch4Color = new THREE.Color(0x38BDF8);
+      const loxColor = new THREE.Color(0x1D4ED8);
+      const hotColor = new THREE.Color(0xF97316);
+      const rimHotColor = new THREE.Color(0xFDBA74);
+
+      const streams = [
+        // 1. CH4 inlet -> TP_F -> down body to lower regen manifold -> up nozzle & chamber cooling channels -> PB_F -> Injector
+        {
+          weight: 60,
+          color: ch4Color,
+          speed: 0.42,
+          curve: new THREE.CatmullRomCurve3([
+            new THREE.Vector3(-0.18, 3.04 + yShift, -0.18),
+            new THREE.Vector3(-0.35, 2.72 + yShift, -0.20),
+            new THREE.Vector3(-0.30, 2.26 + yShift, -0.10),
+            new THREE.Vector3(-0.29, 1.88 + yShift, 0.01),
+            new THREE.Vector3(-0.145, 1.46 + yShift, 0.03),
+            new THREE.Vector3(isVac ? -0.40 : -0.37, isVac ? 2.22 : 0.88, 0.04),
+            new THREE.Vector3(isVac ? -0.59 : -0.56, isVac ? 1.75 : 0.12, 0.04),
+            new THREE.Vector3(isVac ? -0.51 : -0.47, isVac ? 1.94 : 0.50, -0.05),
+            new THREE.Vector3(isVac ? -0.25 : -0.23, isVac ? 2.52 : 1.22, -0.04),
+            new THREE.Vector3(-0.135, 1.46 + yShift, -0.02),
+            new THREE.Vector3(-0.275, 1.88 + yShift, -0.02),
+            new THREE.Vector3(-0.28, 2.42 + yShift, 0.12),
+            new THREE.Vector3(-0.12, 2.24 + yShift, 0.04),
+          ]),
+        },
+        // 2. CH4 secondary direct feed -> TP_F -> PB_F -> Injector
+        {
+          weight: 34,
+          color: ch4Color,
+          speed: 0.65,
+          curve: new THREE.CatmullRomCurve3([
+            new THREE.Vector3(-0.34, 2.98 + yShift, -0.22),
+            new THREE.Vector3(-0.36, 2.60 + yShift, -0.10),
+            new THREE.Vector3(-0.35, 2.40 + yShift, 0.08),
+            new THREE.Vector3(-0.24, 2.24 + yShift, 0.06),
+            new THREE.Vector3(0.0, 2.02 + yShift, 0.0),
+          ]),
+        },
+        // 3. LOX inlet -> TP_O -> PB_O -> Injector
+        {
+          weight: 55,
+          color: loxColor,
+          speed: 0.60,
+          curve: new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0.34, 2.98 + yShift, 0.22),
+            new THREE.Vector3(0.38, 2.66 + yShift, 0.16),
+            new THREE.Vector3(0.36, 2.40 + yShift, 0.08),
+            new THREE.Vector3(0.34, 2.34 + yShift, -0.06),
+            new THREE.Vector3(0.24, 2.20 + yShift, -0.04),
+            new THREE.Vector3(0.0, 2.02 + yShift, 0.0),
+          ]),
+        },
+        // 4. Main Chamber Combustion -> Throat -> Expanding Nozzle Plume (2 radial tracks)
+        {
+          weight: 33,
+          color: hotColor,
+          speed: 0.92,
+          curve: new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0.02, 2.02 + yShift, 0.02),
+            new THREE.Vector3(0.04, 1.72 + yShift, 0.02),
+            new THREE.Vector3(0.08, 1.38 + yShift, 0.03),
+            new THREE.Vector3(0.18, 0.72 + yShift * 0.5, 0.06),
+            new THREE.Vector3(isVac ? 0.34 : 0.22, -0.35, 0.10),
+          ]),
+        },
+        {
+          weight: 32,
+          color: rimHotColor,
+          speed: 0.92,
+          curve: new THREE.CatmullRomCurve3([
+            new THREE.Vector3(-0.02, 2.02 + yShift, -0.02),
+            new THREE.Vector3(-0.04, 1.72 + yShift, -0.02),
+            new THREE.Vector3(-0.09, 1.36 + yShift, -0.03),
+            new THREE.Vector3(-0.20, 0.72 + yShift * 0.5, -0.06),
+            new THREE.Vector3(isVac ? -0.36 : -0.22, -0.35, -0.10),
+          ]),
+        },
+      ];
+      heroEngineSystem.flowStreams = streams;
+    }
+
+    function applyHeroGenerationVisuals() {
+      const gen = state.engineGen;
+      const extras = heroEngineSystem.genExtras;
+      if (extras) {
+        const exp = state.engineExplodeVal || 0;
+        extras.shroudMesh.visible = state.engineShroudOpacity > 0.02;
+        const baseShroudOp = gen === 'R1' ? 0.72 : 0.56;
+        extras.shroudMesh.material.opacity = state.engineShroudOpacity * THREE.MathUtils.lerp(baseShroudOp, 0.34, exp);
+        extras.shroudMesh.position.set(-0.92 * exp, -0.25 * exp, 0.55 * exp);
+
+        extras.r2Group.visible = state.engineR2Opacity > 0.02;
+        extras.r2Group.position.set(0, 0.55 * exp, 0);
+        for (const ch of extras.r2Group.children) {
+          ch.material.opacity = state.engineR2Opacity;
+        }
+        extras.r1Group.visible = state.engineR1Opacity > 0.02;
+        extras.r1Group.position.set(0, 0.55 * exp, 0);
+        for (const ch of extras.r1Group.children) {
+          ch.material.opacity = state.engineR1Opacity;
+        }
+      }
+
+      // Highlight R1/R2/R3 toggle buttons and table columns
+      for (const btn of document.querySelectorAll('[data-eng-gen]')) {
+        btn.classList.toggle('is-active', btn.dataset.engGen === gen);
+      }
+      for (const cell of document.querySelectorAll('[data-gen-col]')) {
+        cell.classList.toggle('is-col-active', cell.dataset.genCol === gen);
+      }
+      const noteEl = document.getElementById('eng-gen-note');
+      if (noteEl && R3_GEN_SPECS[gen]) {
+        noteEl.textContent = R3_GEN_SPECS[gen].note;
+      }
+    }
+
+    function setEngineGeneration(gen) {
+      if (!['R1', 'R2', 'R3'].includes(gen)) return;
+      state.engineGen = gen;
+      document.body.dataset.engineGen = gen;
+      applyHeroGenerationVisuals();
+      requestRender();
+    }
+
+    function selectHeroPart(partCode) {
+      const meta = R3_PART_META[partCode] || R3_PART_META.CHAMBER;
+      state.engineSelectedPart = partCode;
+
+      for (const m of heroEngineSystem.partMeshes) {
+        const isSel = m.userData.partCode === partCode;
+        if (m.material && m.material.emissive) {
+          if (m.userData.partCode === 'VAC_SKIRT' && (state.engineFiring || state.engineFlow)) {
+            // Keep glow baseline when firing; add slight selection tint
+            m.material.emissive.setHex(isSel ? 0x38BDF8 : 0xEA580C);
+            m.material.emissiveIntensity = isSel ? 0.52 : (state.engineFiring ? 0.72 : 0.0);
+          } else {
+            m.material.emissive.setHex(isSel ? 0x0284C7 : 0x000000);
+            m.material.emissiveIntensity = isSel ? 0.55 : 0.0;
+          }
+        }
+      }
+
+      const nameEl = document.getElementById('eng-part-name');
+      const idEl = document.getElementById('eng-part-id');
+      const descEl = document.getElementById('eng-part-desc');
+      const pathEl = document.getElementById('eng-part-path');
+      if (nameEl) nameEl.textContent = meta.name;
+      if (idEl) idEl.textContent = `HERO_R3_${partCode}`;
+      if (descEl) descEl.innerHTML = meta.fn;
+      if (pathEl) pathEl.textContent = `Path: ${meta.path}`;
+
+      for (const chip of document.querySelectorAll('.eng-chip')) {
+        chip.classList.toggle('is-active', chip.dataset.partCode === partCode);
+      }
+      requestRender();
+    }
+
+    function populateHeroPartChips(variant) {
+      const wrap = document.getElementById('eng-part-chips');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      const order = [
+        'CHAMBER', 'NOZZLE', ...(variant === 'VAC' ? ['VAC_SKIRT'] : []),
+        'INJECTOR', 'PB_F', 'PB_O', 'IGN', 'TP_F', 'TP_O',
+        'VALVES', 'INLET_LOX', 'INLET_CH4', 'SECFLOW', 'GIMBAL',
+        ...(variant === 'SL_GIMBAL' ? ['ACT'] : []), 'SENS',
+      ];
+      for (const code of order) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'eng-chip' + (state.engineSelectedPart === code ? ' is-active' : '');
+        chip.dataset.partCode = code;
+        chip.textContent = code;
+        chip.addEventListener('click', () => selectHeroPart(code));
+        wrap.appendChild(chip);
+      }
+    }
+
+    function frameHeroEngine(variant, immediate = false) {
+      const w = viewportEl.clientWidth || window.innerWidth;
+      const h = viewportEl.clientHeight || window.innerHeight;
+      const isPortrait = w < h;
+      const isVac = variant === 'VAC';
+      const isExploded = state.engineExploded;
+      const isFiring = state.engineFiring;
+
+      let yMin = -0.12;
+      let yMax = isVac ? 4.55 : 3.25;
+      if (isExploded) {
+        yMin = isVac ? -2.85 : -1.75;
+        yMax = isVac ? 7.05 : 5.75;
+      }
+      if (isFiring) {
+        yMin = Math.min(yMin, isVac ? -3.2 : -2.6);
+      }
+
+      const spanY = yMax - yMin;
+      const centerY = (yMin + yMax) * 0.5;
+      const halfFovRad = THREE.MathUtils.degToRad((camera.fov || (isPortrait ? 42 : 36)) * 0.5);
+      const tanHalfFov = Math.tan(halfFovRad);
+      const fillFrac = isPortrait ? 0.31 : (isFiring ? 0.68 : 0.72);
+      const dist = Math.max(4.8, (spanY * 0.5) / (tanHalfFov * fillFrac));
+
+      // On portrait, shift lookY downward so engine sits cleanly inside the open upper 40% band above the bottom sheet & dock
+      const lookY = isPortrait ? centerY - 0.39 * (dist * tanHalfFov) : centerY;
+      // On landscape, shift slightly along camera-right so engine centers in the open left space away from #engine-detail-panel
+      const camRightShift = isPortrait ? 0 : 0.09 * dist;
+      const dirX = 0.52;
+      const dirZ = 0.85;
+      const targetLook = new THREE.Vector3(dirZ * camRightShift, lookY, -dirX * camRightShift);
+      const targetPos = new THREE.Vector3(
+        targetLook.x + dist * dirX,
+        centerY + dist * 0.11,
+        targetLook.z + dist * dirZ
+      );
+
+      if (immediate) {
+        camera.position.copy(targetPos);
+        controls.target.copy(targetLook);
+        controls.update();
+        cameraTween.active = false;
+      } else {
+        cameraTween.targetPos.copy(targetPos);
+        cameraTween.targetLook.copy(targetLook);
+        cameraTween.active = true;
+      }
+      requestRender();
+    }
+
+    function rebuildHeroEngine(variant) {
+      state.engineVariant = variant;
+      document.body.dataset.engineVariant = variant;
+
+      if (heroEngineSystem.engineGroup) {
+        heroEngineSystem.group.remove(heroEngineSystem.engineGroup);
+      }
+      for (const m of heroEngineSystem.clonedMaterials) {
+        m.dispose();
+      }
+      heroEngineSystem.clonedMaterials = [];
+      heroEngineSystem.partMeshes = [];
+      heroEngineSystem.vacSkirtMat = null;
+
+      const built = buildEngine(variant, 'HERO', { detail: 'hero' });
+      heroEngineSystem.engineGroup = built;
+      heroEngineSystem.genExtras = built.userData.genExtras || null;
+
+      // Clone materials on hero sub-parts so selection highlight & generation opacity fade never mutate rocket engines
+      for (const m of built.userData.subParts) {
+        const cloned = m.material.clone();
+        cloned.wireframe = state.wireframe;
+        m.material = cloned;
+        heroEngineSystem.clonedMaterials.push(cloned);
+        heroEngineSystem.partMeshes.push(m);
+        if (m.userData.partCode === 'VAC_SKIRT') {
+          heroEngineSystem.vacSkirtMat = cloned;
+        }
+        // Apply current explode val immediately
+        const off = m.userData.explodeOffset || new THREE.Vector3();
+        m.position.copy(m.userData.basePos).addScaledVector(off, state.engineExplodeVal);
+      }
+
+      if (heroEngineSystem.genExtras) {
+        const extras = heroEngineSystem.genExtras;
+        extras.shroudMesh.material = extras.shroudMesh.material.clone();
+        extras.shroudMesh.material.transparent = true;
+        extras.shroudMesh.material.wireframe = state.wireframe;
+        heroEngineSystem.clonedMaterials.push(extras.shroudMesh.material);
+
+        const cloneGroupMats = (grp) => {
+          const clonedPipeMat = MATS.r3ExtPipe.clone();
+          clonedPipeMat.transparent = true;
+          clonedPipeMat.wireframe = state.wireframe;
+          heroEngineSystem.clonedMaterials.push(clonedPipeMat);
+          for (const ch of grp.children) {
+            ch.material = clonedPipeMat;
+          }
+        };
+        cloneGroupMats(extras.r2Group);
+        cloneGroupMats(extras.r1Group);
+      }
+
+      heroEngineSystem.group.add(built);
+      buildHeroFlowSplines(variant);
+      applyHeroGenerationVisuals();
+
+      for (const btn of document.querySelectorAll('[data-eng-variant]')) {
+        btn.classList.toggle('is-active', btn.dataset.engVariant === variant);
+      }
+      populateHeroPartChips(variant);
+
+      const fallbackCode = heroEngineSystem.partMeshes.some((m) => m.userData.partCode === state.engineSelectedPart)
+        ? state.engineSelectedPart
+        : 'CHAMBER';
+      selectHeroPart(fallbackCode);
+      requestRender();
+    }
+
+    function enterEngineDetail(variant = 'SL_GIMBAL', sourceLabel = 'HERO ASSEMBLY') {
+      const normalized = ['SL_GIMBAL', 'SL_FIXED', 'VAC'].includes(variant) ? variant : 'SL_GIMBAL';
+      if (!state.engineDetail) {
+        heroEngineSystem.savedView.pos.copy(camera.position);
+        heroEngineSystem.savedView.target.copy(controls.target);
+        heroEngineSystem.savedView.preset = state.preset;
+        heroEngineSystem.savedView.missionPlaying = state.missionPlaying;
+        if (state.missionPlaying) {
+          state.missionPlaying = false;
+          audioEngine.update(0, 0, 0, false);
+          updateDockActiveStates();
+        }
+        if (state.partsOpen) setPartsOpen(false);
+      }
+
+      state.engineDetail = true;
+      document.body.dataset.engineDetail = 'true';
+      const dockBtn = document.getElementById('btn-engine-detail');
+      if (dockBtn) {
+        dockBtn.classList.add('is-active');
+        dockBtn.setAttribute('aria-pressed', 'true');
+      }
+      const srcEl = document.getElementById('eng-hero-source-label');
+      if (srcEl) {
+        srcEl.textContent = `${sourceLabel} · PUBLISHED SPEC`;
+      }
+
+      // Hide full launch complex & stack while inspecting Hero Engine
+      if (subAssemblies.SUB01) subAssemblies.SUB01.explodeGroup.visible = false;
+      if (subAssemblies.SUB02) subAssemblies.SUB02.explodeGroup.visible = false;
+      if (subAssemblies.SUB03) subAssemblies.SUB03.explodeGroup.visible = false;
+      fxSystem.group.visible = false;
+      draftingGroundGroup.visible = false;
+      heroEngineSystem.group.visible = true;
+
+      controls.minDistance = 1.6;
+      controls.maxDistance = 24;
+      controls.maxPolarAngle = Math.PI * 0.85;
+
+      // Sync Explode button state to Hero Explode state
+      const exBtn = document.getElementById('btn-explode');
+      if (exBtn) {
+        exBtn.classList.toggle('is-accent-active', state.engineExploded);
+        exBtn.setAttribute('aria-pressed', String(state.engineExploded));
+      }
+
+      const wasInEngineDetail = state.engineDetail;
+      rebuildHeroEngine(normalized);
+      frameHeroEngine(normalized, !wasInEngineDetail);
+      updateCalloutPositions();
+      requestRender();
+    }
+
+    function exitEngineDetail() {
+      if (!state.engineDetail) return;
+      state.engineDetail = false;
+      state.engineFiring = false;
+      state.engineFlow = false;
+      document.body.dataset.engineDetail = 'false';
+
+      const dockBtn = document.getElementById('btn-engine-detail');
+      if (dockBtn) {
+        dockBtn.classList.remove('is-active');
+        dockBtn.setAttribute('aria-pressed', 'false');
+      }
+      const flowBtn = document.getElementById('btn-eng-flow');
+      if (flowBtn) {
+        flowBtn.classList.remove('is-active');
+        flowBtn.setAttribute('aria-pressed', 'false');
+      }
+      const fireBtn = document.getElementById('btn-eng-fire');
+      if (fireBtn) {
+        fireBtn.classList.remove('is-accent-active');
+        fireBtn.setAttribute('aria-pressed', 'false');
+      }
+      const svgEl = document.getElementById('r3-cycle-svg');
+      if (svgEl) svgEl.classList.remove('is-flow-active');
+
+      // Restore Rocket & Launch Complex visibility
+      heroEngineSystem.group.visible = false;
+      if (heroEngineSystem.flowMesh) heroEngineSystem.flowMesh.visible = false;
+      if (heroEngineSystem.flameMesh) heroEngineSystem.flameMesh.visible = false;
+      if (subAssemblies.SUB01) subAssemblies.SUB01.explodeGroup.visible = true;
+      if (subAssemblies.SUB02) subAssemblies.SUB02.explodeGroup.visible = true;
+      if (subAssemblies.SUB03) subAssemblies.SUB03.explodeGroup.visible = true;
+      fxSystem.group.visible = true;
+      draftingGroundGroup.visible = true;
+
+      controls.minDistance = 8;
+      controls.maxDistance = 560;
+      controls.maxPolarAngle = Math.PI * 0.495;
+
+      // Restore Stack Explode button state
+      const exBtn = document.getElementById('btn-explode');
+      if (exBtn) {
+        exBtn.classList.toggle('is-accent-active', state.exploded);
+        exBtn.setAttribute('aria-pressed', String(state.exploded));
+      }
+
+      cameraTween.targetPos.copy(heroEngineSystem.savedView.pos);
+      cameraTween.targetLook.copy(heroEngineSystem.savedView.target);
+      cameraTween.active = true;
+      updateCalloutPositions();
+      requestRender();
+    }
+
+    function setEngineTab(tabKey) {
+      if (!['inspect', 'cycle', 'specs'].includes(tabKey)) return;
+      state.engineTab = tabKey;
+      for (const btn of document.querySelectorAll('[data-eng-tab]')) {
+        const active = btn.dataset.engTab === tabKey;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      }
+      for (const paneId of ['inspect', 'cycle', 'specs']) {
+        const pane = document.getElementById(`eng-pane-${paneId}`);
+        if (pane) pane.classList.toggle('is-active', paneId === tabKey);
+      }
+    }
+
+    function setEngineFlow(active) {
+      state.engineFlow = Boolean(active);
+      const btn = document.getElementById('btn-eng-flow');
+      if (btn) {
+        btn.classList.toggle('is-active', state.engineFlow);
+        btn.setAttribute('aria-pressed', String(state.engineFlow));
+      }
+      const svgEl = document.getElementById('r3-cycle-svg');
+      if (svgEl) svgEl.classList.toggle('is-flow-active', state.engineFlow || state.engineFiring);
+      const liveTag = document.getElementById('eng-cycle-live-tag');
+      if (liveTag) liveTag.textContent = state.engineFiring ? 'FIRING' : (state.engineFlow ? 'FLOW ACTIVE' : 'IDLE');
+      if (heroEngineSystem.flowMesh) heroEngineSystem.flowMesh.visible = state.engineFlow;
+      requestRender();
+    }
+
+    function setEngineFire(active) {
+      state.engineFiring = Boolean(active);
+      const btn = document.getElementById('btn-eng-fire');
+      if (btn) {
+        btn.classList.toggle('is-accent-active', state.engineFiring);
+        btn.setAttribute('aria-pressed', String(state.engineFiring));
+      }
+      const svgEl = document.getElementById('r3-cycle-svg');
+      if (svgEl) svgEl.classList.toggle('is-flow-active', state.engineFlow || state.engineFiring);
+      const liveTag = document.getElementById('eng-cycle-live-tag');
+      if (liveTag) liveTag.textContent = state.engineFiring ? 'FIRING' : (state.engineFlow ? 'FLOW ACTIVE' : 'IDLE');
+      if (heroEngineSystem.flameMesh) heroEngineSystem.flameMesh.visible = state.engineFiring;
+      if (state.engineDetail) frameHeroEngine(state.engineVariant, false);
+      requestRender();
+    }
+
+    function updateHeroFlowAndFlame(tSec) {
+      // 1. Flow Particles
+      const fm = heroEngineSystem.flowMesh;
+      if (fm && state.engineFlow && heroEngineSystem.flowStreams.length > 0) {
+        let idx = 0;
+        for (const stream of heroEngineSystem.flowStreams) {
+          for (let i = 0; i < stream.weight && idx < heroEngineSystem.flowCount; i++) {
+            const u = ((i / stream.weight) + tSec * stream.speed) % 1.0;
+            stream.curve.getPointAt(u, _fxVecA);
+            _fxDummy.position.copy(_fxVecA);
+            _fxDummy.rotation.set(0, 0, 0);
+            const sc = 0.85 + 0.35 * Math.sin(u * Math.PI);
+            _fxDummy.scale.setScalar(sc);
+            _fxDummy.updateMatrix();
+            fm.setMatrixAt(idx, _fxDummy.matrix);
+            fm.setColorAt(idx, stream.color);
+            idx++;
+          }
+        }
+        fm.count = idx;
+        fm.visible = true;
+        fm.instanceMatrix.needsUpdate = true;
+        if (fm.instanceColor) fm.instanceColor.needsUpdate = true;
+      } else if (fm) {
+        fm.visible = false;
+        fm.count = 0;
+      }
+
+      // 2. Hero Test Fire Plume + VAC Radiative Skirt Glow
+      const fl = heroEngineSystem.flameMesh;
+      const isVac = state.engineVariant === 'VAC';
+      if (fl && state.engineFiring) {
+        const radius = isVac ? 0.88 : 0.44;
+        const length = isVac ? 4.4 : 3.4;
+        for (let k = 0; k < heroEngineSystem.flameCount; k++) {
+          const frac = ((k * 0.6180339887) + tSec * 3.8) % 1.0;
+          const ringFrac = (k % 7) / 6;
+          const ang = (k * 2.39996) + tSec * 7.5;
+          const diamondPhase = Math.sin(frac * Math.PI * 5.0);
+          const machPinch = 0.50 + 0.50 * Math.abs(diamondPhase);
+          const rSpread = radius * ringFrac * machPinch * (0.55 + 0.45 * frac);
+
+          _fxDummy.position.set(
+            Math.cos(ang) * rSpread,
+            0.05 - frac * length,
+            Math.sin(ang) * rSpread
+          );
+          _fxDummy.rotation.set(0, 0, 0);
+          const sw = (0.46 + 0.52 * (1 - ringFrac)) * (isVac ? 1.35 : 0.95);
+          const sl = (0.55 + 0.95 * (1 - frac));
+          _fxDummy.scale.set(sw, sl, sw);
+          _fxDummy.updateMatrix();
+          fl.setMatrixAt(k, _fxDummy.matrix);
+
+          if (Math.abs(diamondPhase) < 0.25 && ringFrac < 0.42) {
+            fl.setColorAt(k, _fxDiamondColor);
+          } else if (ringFrac < 0.56) {
+            fl.setColorAt(k, _fxCoreColor);
+          } else {
+            fl.setColorAt(k, _fxRimColor);
+          }
+        }
+        fl.count = heroEngineSystem.flameCount;
+        fl.visible = true;
+        fl.instanceMatrix.needsUpdate = true;
+        if (fl.instanceColor) fl.instanceColor.needsUpdate = true;
+      } else if (fl) {
+        fl.visible = false;
+        fl.count = 0;
+      }
+
+      if (heroEngineSystem.vacSkirtMat && isVac) {
+        const targetGlow = state.engineFiring ? 0.78 : (state.engineSelectedPart === 'VAC_SKIRT' ? 0.48 : 0.0);
+        heroEngineSystem.vacSkirtMat.emissive.setHex(
+          state.engineFiring ? 0xEA580C : (state.engineSelectedPart === 'VAC_SKIRT' ? 0x38BDF8 : 0xEA580C)
+        );
+        heroEngineSystem.vacSkirtMat.emissiveIntensity = targetGlow;
+      }
+    }
+
+    // Canvas Tap Raycaster (Rocket View -> open Engine Detail; Hero View -> select Engine Sub-part)
+    const _raycaster = new THREE.Raycaster();
+    const _rayPtr = new THREE.Vector2();
+    let _ptrDownPos = { x: 0, y: 0, time: 0 };
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      _ptrDownPos.x = e.clientX;
+      _ptrDownPos.y = e.clientY;
+      _ptrDownPos.time = performance.now();
+    });
+
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if (state.appState !== 'playing') return;
+      const dx = e.clientX - _ptrDownPos.x;
+      const dy = e.clientY - _ptrDownPos.y;
+      const distSq = dx * dx + dy * dy;
+      const elapsed = performance.now() - _ptrDownPos.time;
+      if (distSq > 36 || elapsed > 450) return; // Drag/orbit gesture, not a tap
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      _rayPtr.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      _rayPtr.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      _raycaster.setFromCamera(_rayPtr, camera);
+
+      if (state.engineDetail) {
+        const hits = _raycaster.intersectObjects(heroEngineSystem.partMeshes, false);
+        if (hits.length > 0 && hits[0].object.userData?.partCode) {
+          selectHeroPart(hits[0].object.userData.partCode);
+        }
+      } else {
+        const engineTargets = [];
+        for (const sub of [subAssemblies.SUB01, subAssemblies.SUB02]) {
+          if (!sub || !sub.rigGroup.visible) continue;
+          for (const cl of [sub.slCenterCluster, sub.slInnerCluster, sub.slOuterCluster, sub.slGimbalCluster, sub.vacCluster]) {
+            if (cl && cl.instancedMeshes) {
+              for (const im of cl.instancedMeshes) engineTargets.push(im);
+            }
+          }
+        }
+        const hits = _raycaster.intersectObjects(engineTargets, false);
+        if (hits.length > 0) {
+          const hit = hits[0];
+          const ud = hit.object.userData || {};
+          const variant = ud.engineVariant || 'SL_GIMBAL';
+          const ids = ud.perInstanceEngineIds;
+          const engLabel = (ids && typeof hit.instanceId === 'number' && ids[hit.instanceId])
+            ? ids[hit.instanceId]
+            : variant;
+          enterEngineDetail(variant, engLabel);
+        }
+      }
+    });
+
+    /* =========================================================================
        SECTION 7: CAMERA PRESETS, ORIENTATION FIT, STATE & ANIMATION LOOP
        ========================================================================= */
     const state = {
@@ -5462,6 +7364,20 @@
       sheetExpanded: false,
       sheetTab: 'telemetry', // 'telemetry' | 'blueprints' | 'parts'
       activeBlueprint: null, // null | 'SUB01' | 'SUB02' | 'SUB03'
+      // Stage 2B Engine Detail View State
+      engineDetail: false,
+      engineVariant: 'SL_GIMBAL',
+      engineGen: 'R3',
+      engineFlow: false,
+      engineFiring: false,
+      engineExploded: false,
+      engineExplodeVal: 0.0,
+      engineExplodeTarget: 0.0,
+      engineShroudOpacity: 0.0,
+      engineR1Opacity: 0.0,
+      engineR2Opacity: 0.0,
+      engineSelectedPart: 'CHAMBER',
+      engineTab: 'inspect',
     };
 
     const cameraTween = {
@@ -5654,6 +7570,8 @@
       if (!_hasInitialLayout) {
         _hasInitialLayout = true;
         applyCameraPreset(state.preset, true);
+      } else if (state.engineDetail && refitCamera) {
+        frameHeroEngine(state.engineVariant, true);
       } else if (refitCamera) {
         // Preserve exact camera target while keeping the vehicle/stack fitted for the new aspect/FOV
         _resizePrevTarget.copy(controls.target);
@@ -5709,10 +7627,24 @@
         mat.wireframe = state.wireframe;
         mat.needsUpdate = true;
       }
+      for (const mat of heroEngineSystem.clonedMaterials) {
+        mat.wireframe = state.wireframe;
+        mat.needsUpdate = true;
+      }
       requestRender();
     }
 
     function toggleExplode() {
+      if (state.engineDetail) {
+        state.engineExploded = !state.engineExploded;
+        state.engineExplodeTarget = state.engineExploded ? 1 : 0;
+        const btn = document.getElementById('btn-explode');
+        btn.classList.toggle('is-accent-active', state.engineExploded);
+        btn.setAttribute('aria-pressed', String(state.engineExploded));
+        frameHeroEngine(state.engineVariant, false);
+        requestRender();
+        return;
+      }
       if (state.missionPhase !== 'idle') {
         resetMissionToIdle(false);
       }
@@ -5764,7 +7696,7 @@
       const w = viewportEl.clientWidth || window.innerWidth;
       const h = viewportEl.clientHeight || window.innerHeight;
       const isPortrait = w < h;
-      const hideForOverlay = state.appState !== 'playing' || (isPortrait && state.sheetExpanded);
+      const hideForOverlay = state.appState !== 'playing' || state.engineDetail || (isPortrait && state.sheetExpanded);
       const hideForFlight = state.missionPhase === 'Launch' || state.missionPhase === 'Hot Stage' || state.missionPhase === 'Catch' || state.missionPhase === 'Reentry';
       const visibleEntries = [];
 
@@ -6150,26 +8082,26 @@
       fxSystem.group.name = 'FX_STAGE4_GROUP';
       scene.add(fxSystem.group);
 
-      // Build deterministic local nozzle exit coordinates for all 33 S1 engines & 6 S2 engines
+      // Build deterministic local nozzle exit coordinates for all 33 S1 engines & 6 S2 engines (aligned with R-3 centers)
       for (let i = 0; i < 3; i++) {
         const ang = (i / 3) * Math.PI * 2 + Math.PI / 6;
-        fxSystem.s1Offsets.push({ x: Math.cos(ang) * 0.84, y: 0.12, z: Math.sin(ang) * 0.84, tier: 'C' });
+        fxSystem.s1Offsets.push({ x: Math.cos(ang) * 0.82, y: 0.10, z: Math.sin(ang) * 0.82, tier: 'C' });
       }
       for (let i = 0; i < 10; i++) {
         const ang = (i / 10) * Math.PI * 2 + Math.PI / 10;
-        fxSystem.s1Offsets.push({ x: Math.cos(ang) * 2.24, y: 0.18, z: Math.sin(ang) * 2.24, tier: 'I' });
+        fxSystem.s1Offsets.push({ x: Math.cos(ang) * 2.32, y: 0.16, z: Math.sin(ang) * 2.32, tier: 'I' });
       }
       for (let i = 0; i < 20; i++) {
         const ang = (i / 20) * Math.PI * 2;
-        fxSystem.s1Offsets.push({ x: Math.cos(ang) * 3.68, y: 0.24, z: Math.sin(ang) * 3.68, tier: 'O' });
+        fxSystem.s1Offsets.push({ x: Math.cos(ang) * 3.76, y: 0.22, z: Math.sin(ang) * 3.76, tier: 'O' });
       }
       for (let i = 0; i < 3; i++) {
         const ang = (i / 3) * Math.PI * 2;
-        fxSystem.s2Offsets.push({ x: Math.sin(ang) * 0.90, y: 0.92, z: Math.cos(ang) * 0.90, tier: 'SL' });
+        fxSystem.s2Offsets.push({ x: Math.sin(ang) * 0.88, y: 0.95, z: Math.cos(ang) * 0.88, tier: 'SL' });
       }
       for (let i = 0; i < 3; i++) {
         const ang = THREE.MathUtils.degToRad(60 + i * 120);
-        fxSystem.s2Offsets.push({ x: Math.sin(ang) * 2.66, y: 0.14, z: Math.cos(ang) * 2.66, tier: 'VAC' });
+        fxSystem.s2Offsets.push({ x: Math.sin(ang) * 2.74, y: 0.12, z: Math.cos(ang) * 2.74, tier: 'VAC' });
       }
 
       // 1. 1,500 Flame Streaks (InstancedMesh, NormalBlending, core #F97316 / rim #FDBA74 / Mach diamonds)
@@ -6345,12 +8277,8 @@
     function applyBoosterGimbalAndFins(gimbalX, gimbalZ, finAngle) {
       const s1 = subAssemblies.SUB01;
       if (!s1) return;
-      for (const e of s1.engCenterNodes) {
-        e.node.rotation.set(gimbalX, e.baseYaw, gimbalZ);
-      }
-      for (const e of s1.engInnerNodes) {
-        e.node.rotation.set(gimbalX * 0.85, e.baseYaw, gimbalZ * 0.85);
-      }
+      if (s1.slCenterCluster) s1.slCenterCluster.updateGimbal(gimbalX, gimbalZ, 1.0);
+      if (s1.slInnerCluster) s1.slInnerCluster.updateGimbal(gimbalX * 0.85, gimbalZ * 0.85, 1.0);
       for (const gf of s1.gridFinPaddles) {
         const sign = gf.index % 2 === 0 ? 1 : -1;
         gf.node.rotation.x = finAngle * sign;
@@ -6364,9 +8292,7 @@
         const dir = f.type === 'F' ? 1 : -1;
         f.node.rotation.y = f.baseYaw + flapDeflectRad * dir * 0.55;
       }
-      for (const e of s2.engSlNodes) {
-        e.node.rotation.set(gimbalX, e.baseYaw, gimbalZ);
-      }
+      if (s2.slGimbalCluster) s2.slGimbalCluster.updateGimbal(gimbalX, gimbalZ, 1.0);
     }
 
     function computeSimpleAtmospherePhysics(altM, velMs, throttle, activeEng, engineType = 'S1', dryMassT = 350, loxT = 3600, ch4T = 1000) {
@@ -6759,7 +8685,7 @@
         const emitEnginePlume = (rigGroup, enginePos, throttle, budget, isVac, gimbalX, gimbalZ) => {
           if (budget <= 0 || throttle <= 0.01) return;
           const length = (isVac ? 12.0 : 8.0) + (isVac ? 20.0 : 18.0) * throttle;
-          const radius = isVac ? 0.85 : 0.44;
+          const radius = isVac ? 0.94 : 0.48;
           rigGroup.updateMatrixWorld();
 
           for (let k = 0; k < budget && count < fxSystem.flameCount; k++) {
@@ -6779,7 +8705,7 @@
             _fxVecA.applyMatrix4(rigGroup.matrixWorld);
 
             const streakLen = (1.6 + 2.8 * throttle) * (0.65 + 0.35 * (1 - frac));
-            const streakW = (0.42 + 0.55 * (1 - ringFrac)) * (0.65 + 0.45 * machPinch);
+            const streakW = (0.42 + 0.55 * (1 - ringFrac)) * (0.65 + 0.45 * machPinch) * (isVac ? 1.35 : 1.0);
 
             _fxDummy.position.copy(_fxVecA);
             _fxDummy.quaternion.copy(rigGroup.getWorldQuaternion(_fxQuat));
@@ -6831,6 +8757,10 @@
             }
           }
         }
+
+        // Radiatively-cooled VAC nozzle extension heat-glow tint when VAC engines fire
+        const vacFiringGlow = (p2.active && p2.vacCount > 0) ? (0.45 + 0.45 * p2.throttle) : 0.0;
+        MATS.r3VacSkirt.emissiveIntensity = vacFiringGlow;
 
         fm.count = count;
         fm.instanceMatrix.needsUpdate = true;
@@ -7342,7 +9272,7 @@
       if (hudRefs.tmThrust) hudRefs.tmThrust.textContent = `${state.thrust.toFixed(1)} MN`;
       if (hudRefs.tmGload) hudRefs.tmGload.textContent = `${state.g.toFixed(2)} g`;
 
-      const maxEngLabel = (state.missionPhase === 'Hot Stage' && state.activeEngines <= 10)
+      const maxEngLabel = state.missionPhase === 'Hot Stage'
         ? `${state.activeEngines} / 39`
         : (state.missionPhase === 'Reentry' ? `${state.activeEngines} / 6` : `${state.activeEngines} / 33`);
       if (hudRefs.tmEngines) hudRefs.tmEngines.textContent = maxEngLabel;
@@ -7463,6 +9393,7 @@
       if (fxSystem.delugeMesh) fxSystem.delugeMesh.count = 0;
       if (fxSystem.shockwaveMesh) fxSystem.shockwaveMesh.visible = false;
       if (fxSystem.sonicRingMesh) fxSystem.sonicRingMesh.visible = false;
+      MATS.r3VacSkirt.emissiveIntensity = 0.0;
     }
 
     function resetMissionToIdle(refit = true) {
@@ -7709,6 +9640,14 @@
       setSheetExpanded,
       startHud,
       mapTimelineNormToPhase,
+      enterEngineDetail,
+      exitEngineDetail,
+      rebuildHeroEngine,
+      selectHeroPart,
+      setEngineGeneration,
+      setEngineTab,
+      setEngineFlow,
+      setEngineFire,
       setMuted: (m) => audioEngine.setMuted(m),
     };
 
@@ -7820,7 +9759,7 @@
       });
     });
 
-    // Title Screen [START] + Enter/Space shortcut
+    // Title Screen [START] + Enter/Space shortcut + Escape exits Engine Detail View
     const startBtn = document.getElementById('btn-start-hud');
     if (startBtn) {
       startBtn.addEventListener('click', startHud);
@@ -7829,6 +9768,9 @@
       if (state.appState === 'title' && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
         startHud();
+      } else if (state.engineDetail && e.key === 'Escape') {
+        e.preventDefault();
+        exitEngineDetail();
       }
     });
 
@@ -7841,6 +9783,40 @@
     document.getElementById('btn-payload').addEventListener('click', togglePayloadBay);
     document.getElementById('btn-wireframe').addEventListener('click', toggleWireframe);
     document.getElementById('btn-explode').addEventListener('click', toggleExplode);
+
+    // Stage 2B Engine Detail Controls
+    const engDockBtn = document.getElementById('btn-engine-detail');
+    if (engDockBtn) {
+      engDockBtn.addEventListener('click', () => {
+        if (state.engineDetail) {
+          exitEngineDetail();
+        } else {
+          enterEngineDetail(state.engineVariant || 'SL_GIMBAL', 'HERO ASSEMBLY');
+        }
+      });
+    }
+    const engBackBtn = document.getElementById('btn-engine-back');
+    if (engBackBtn) engBackBtn.addEventListener('click', exitEngineDetail);
+
+    document.querySelectorAll('[data-eng-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => setEngineTab(btn.dataset.engTab));
+    });
+    document.querySelectorAll('[data-eng-variant]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const v = btn.dataset.engVariant;
+        if (v && v !== state.engineVariant) {
+          rebuildHeroEngine(v);
+          frameHeroEngine(v, false);
+        }
+      });
+    });
+    document.querySelectorAll('[data-eng-gen]').forEach((btn) => {
+      btn.addEventListener('click', () => setEngineGeneration(btn.dataset.engGen));
+    });
+    const engFlowBtn = document.getElementById('btn-eng-flow');
+    if (engFlowBtn) engFlowBtn.addEventListener('click', () => setEngineFlow(!state.engineFlow));
+    const engFireBtn = document.getElementById('btn-eng-fire');
+    if (engFireBtn) engFireBtn.addEventListener('click', () => setEngineFire(!state.engineFiring));
 
     document.getElementById('btn-quality').addEventListener('click', () => {
       qualityIdx = (qualityIdx + 1) % QUALITY_LEVELS.length;
@@ -8021,10 +9997,64 @@
         }
       }
 
+      // Stage 2B Hero Engine Detail View animations (axial explode, R1/R2/R3 fade, flow & test fire)
+      if (state.engineDetail) {
+        const lambda = isSoftwareGl ? 18 : 8.5;
+        if (Math.abs(state.engineExplodeVal - state.engineExplodeTarget) > 0.001) {
+          state.engineExplodeVal = THREE.MathUtils.damp(state.engineExplodeVal, state.engineExplodeTarget, lambda, clockDt);
+          if (Math.abs(state.engineExplodeVal - state.engineExplodeTarget) <= 0.002) {
+            state.engineExplodeVal = state.engineExplodeTarget;
+          } else {
+            needsAnotherFrame = true;
+          }
+          for (const m of heroEngineSystem.partMeshes) {
+            const off = m.userData.explodeOffset;
+            if (off && m.userData.basePos) {
+              m.position.copy(m.userData.basePos).addScaledVector(off, state.engineExplodeVal);
+            }
+          }
+          applyHeroGenerationVisuals();
+        }
+
+        const tShroud = (state.engineGen === 'R1' || state.engineGen === 'R2') ? 1.0 : 0.0;
+        const tR2 = state.engineGen === 'R2' ? 1.0 : 0.0;
+        const tR1 = state.engineGen === 'R1' ? 1.0 : 0.0;
+        let genAnimating = false;
+        if (Math.abs(state.engineShroudOpacity - tShroud) > 0.005) {
+          state.engineShroudOpacity = THREE.MathUtils.damp(state.engineShroudOpacity, tShroud, lambda, clockDt);
+          genAnimating = true;
+        } else {
+          state.engineShroudOpacity = tShroud;
+        }
+        if (Math.abs(state.engineR2Opacity - tR2) > 0.005) {
+          state.engineR2Opacity = THREE.MathUtils.damp(state.engineR2Opacity, tR2, lambda, clockDt);
+          genAnimating = true;
+        } else {
+          state.engineR2Opacity = tR2;
+        }
+        if (Math.abs(state.engineR1Opacity - tR1) > 0.005) {
+          state.engineR1Opacity = THREE.MathUtils.damp(state.engineR1Opacity, tR1, lambda, clockDt);
+          genAnimating = true;
+        } else {
+          state.engineR1Opacity = tR1;
+        }
+        if (genAnimating) {
+          applyHeroGenerationVisuals();
+          needsAnotherFrame = true;
+        }
+
+        if (state.engineFlow || state.engineFiring) {
+          updateHeroFlowAndFlame(performance.now() * 0.001);
+          needsAnotherFrame = true;
+        } else {
+          updateHeroFlowAndFlame(0);
+        }
+      }
+
       // Smooth Camera Preset Tween
       if (cameraTween.active) {
         const lambda = isSoftwareGl ? 20 : 8.0;
-        const alpha = 1 - Math.exp(-lambda * dt);
+        const alpha = 1 - Math.exp(-lambda * clockDt);
         camera.position.lerp(cameraTween.targetPos, alpha);
         controls.target.lerp(cameraTween.targetLook, alpha);
 
@@ -8107,12 +10137,13 @@
       await yieldFrame();
       buildSub03();
       initStage4FX();
+      initHeroEngineSystem();
 
       setLoadingProgress(84, 'Baking orthographic CAD blueprints (EdgesGeometry)...');
       await yieldFrame();
       bakeCadBlueprints();
 
-      setLoadingProgress(100, 'Verifying 31/31 assembly checklist & HUD telemetry...');
+      setLoadingProgress(100, 'Verifying 47/47 assembly & R-3 engine checklist...');
       handleResize(true);
       renderPartsInspector();
       updateHud20Hz();

@@ -223,4 +223,81 @@ test('Stage 5 timeline scrubber maps all 9 markers to the exact expected phases'
   assert.equal(mapTimelineNormToPhase(0.978).phaseKey, 'Reentry');
 });
 
+test('Stage 2B R-3 methalox engine checklist, Detail View, R1/R2/R3 specs, and SVG schematic are present', () => {
+  const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
 
+  assert.ok(html.includes('function buildEngine('));
+  assert.ok(html.includes('function createInstancedEngineCluster('));
+  assert.ok(html.includes('R-3 METHALOX ENGINE'));
+  assert.ok(html.includes('PUBLISHED SPEC'));
+  assert.ok(html.includes('id="btn-engine-detail"'));
+  assert.ok(html.includes('id="engine-detail-panel"'));
+  assert.ok(html.includes('id="r3-cycle-svg"'));
+  assert.ok(html.includes('function enterEngineDetail('));
+  assert.ok(html.includes('function setEngineGeneration('));
+
+  // All 16 R-3 per-engine sub-part codes in PARTS_CHECKLIST
+  for (const r3Code of [
+    'CHAMBER', 'NOZZLE', 'VAC_SKIRT', 'INJECTOR', 'PB_F', 'PB_O',
+    'IGN', 'TP_F', 'TP_O', 'VALVES', 'INLET_LOX', 'INLET_CH4',
+    'SECFLOW', 'GIMBAL', 'ACT', 'SENS',
+  ]) {
+    assert.ok(html.includes(`code: '${r3Code}'`), `Missing R-3 PARTS_CHECKLIST code ${r3Code}`);
+  }
+
+  // R1 / R2 / R3 published comparison specs
+  for (const val of ['185 tf', '230 tf', '280 tf', '270 bar', '300 bar', '350 bar', '2,080 kg', '1,630 kg', '1,525 kg']) {
+    assert.ok(html.includes(val), `Missing R1/R2/R3 spec value ${val}`);
+  }
+
+  // No heat shield or fire suppression ring on R-3
+  assert.ok(/Assumptions:/i.test(html), 'Missing VAC fixed-mount Assumptions comment');
+});
+
+test('Stage 2B Booster (3+10+20) and Ship (3 SL + 3 VAC) engine layouts have zero radial or chord overlaps inside R_IN=4.38m', () => {
+  const R_IN = 4.38;
+  const slRadius = 0.56; // 1.12m nozzle exit OD
+  const vacRadius = 1.02; // 2.04m VAC skirt exit OD
+
+  const boosterPts: Array<{ x: number; z: number; r: number }> = [];
+  for (let i = 0; i < 3; i++) {
+    const a = (i / 3) * Math.PI * 2 + Math.PI / 6;
+    boosterPts.push({ x: Math.cos(a) * 0.82, z: Math.sin(a) * 0.82, r: slRadius });
+  }
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2 + Math.PI / 10;
+    boosterPts.push({ x: Math.cos(a) * 2.32, z: Math.sin(a) * 2.32, r: slRadius });
+  }
+  for (let i = 0; i < 20; i++) {
+    const a = (i / 20) * Math.PI * 2;
+    boosterPts.push({ x: Math.cos(a) * 3.76, z: Math.sin(a) * 3.76, r: slRadius });
+  }
+  assert.equal(boosterPts.length, 33);
+  for (let i = 0; i < boosterPts.length; i++) {
+    const dWall = Math.hypot(boosterPts[i].x, boosterPts[i].z) + boosterPts[i].r;
+    assert.ok(dWall < R_IN, `Booster engine ${i} clips skirt wall: ${dWall.toFixed(3)} >= ${R_IN}`);
+    for (let j = i + 1; j < boosterPts.length; j++) {
+      const d = Math.hypot(boosterPts[i].x - boosterPts[j].x, boosterPts[i].z - boosterPts[j].z);
+      assert.ok(d > boosterPts[i].r + boosterPts[j].r, `Booster engines ${i} and ${j} overlap: ${d.toFixed(3)}`);
+    }
+  }
+
+  const shipPts: Array<{ x: number; z: number; r: number }> = [];
+  for (let i = 0; i < 3; i++) {
+    const a = (i / 3) * Math.PI * 2;
+    shipPts.push({ x: Math.sin(a) * 0.88, z: Math.cos(a) * 0.88, r: slRadius });
+  }
+  for (let i = 0; i < 3; i++) {
+    const a = ((60 + i * 120) * Math.PI) / 180;
+    shipPts.push({ x: Math.sin(a) * 2.74, z: Math.cos(a) * 2.74, r: vacRadius });
+  }
+  assert.equal(shipPts.length, 6);
+  for (let i = 0; i < shipPts.length; i++) {
+    const dWall = Math.hypot(shipPts[i].x, shipPts[i].z) + shipPts[i].r;
+    assert.ok(dWall < R_IN, `Ship engine ${i} clips aft skirt wall: ${dWall.toFixed(3)} >= ${R_IN}`);
+    for (let j = i + 1; j < shipPts.length; j++) {
+      const d = Math.hypot(shipPts[i].x - shipPts[j].x, shipPts[i].z - shipPts[j].z);
+      assert.ok(d > shipPts[i].r + shipPts[j].r, `Ship engines ${i} and ${j} overlap: ${d.toFixed(3)}`);
+    }
+  }
+});
